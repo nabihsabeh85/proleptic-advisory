@@ -14,7 +14,8 @@
     "logo": "node scripts/process-logo.mjs",
     "headshot": "node scripts/process-headshot.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "preview": "node scripts/serve.mjs"
+    "preview": "node scripts/serve.mjs",
+    "og": "node scripts/generate-og.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.82.0",

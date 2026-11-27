@@ -105,17 +105,17 @@ function boundingBox({ data, width, height }, maxX = width) {
   return { left: minX, top: minY, width: maxXFound - minX + 1, height: maxY - minY + 1 };
 }
 
-async function exportTransparent({ file, foregrounds, name, maxX }) {
+async function exportTransparent({ file, foregrounds, name, maxX, height = LOGO_HEIGHT, dir = out }) {
   const matted = matte(await loadRaw(src(file)), foregrounds);
   const box = boundingBox(matted, maxX);
   const resized = await sharp(matted.data, {
     raw: { width: matted.width, height: matted.height, channels: 4 },
   })
     .extract(box)
-    .resize({ height: LOGO_HEIGHT })
+    .resize({ height })
     .png()
     .toBuffer();
-  const margin = Math.round(LOGO_HEIGHT * 0.1);
+  const margin = Math.round(height * 0.1);
   const cropped = await sharp(resized)
     .extend({
       top: margin,
@@ -126,7 +126,7 @@ async function exportTransparent({ file, foregrounds, name, maxX }) {
     })
     .png({ compressionLevel: 9 })
     .toBuffer({ resolveWithObject: true });
-  writeFileSync(out(name), cropped.data);
+  writeFileSync(dir(name), cropped.data);
   return { width: cropped.info.width, height: cropped.info.height };
 }
 
@@ -180,6 +180,14 @@ async function main() {
       foregrounds: [PAPER, LIGHT_GRAY, CORAL],
     }),
   };
+  mkdirSync(path.join(root, "brand-source", "derived"), { recursive: true });
+  await exportTransparent({
+    file: "logo-reverse.png",
+    name: "logo-reverse-hires.png",
+    foregrounds: [PAPER, LIGHT_GRAY, CORAL],
+    height: 400,
+    dir: (name) => path.join(root, "brand-source", "derived", name),
+  });
   manifest.black = {
     png: await exportTransparent({
       file: "logo-black.png",

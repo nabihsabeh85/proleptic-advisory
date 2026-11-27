@@ -12,6 +12,7 @@ import { StatCallout } from "@/components/StatCallout";
 import { StepCards } from "@/components/StepCards";
 import { site } from "@/content/site";
 import { env } from "@/lib/env";
+import { professionalServiceJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -34,6 +35,10 @@ export default function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: professionalServiceJsonLd() }}
+      />
       <Hero />
 
       <Section labelledBy="problem-title">

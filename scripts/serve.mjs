@@ -22,7 +22,9 @@ const TYPES = {
 };
 
 function resolveFile(urlPath) {
-  const clean = path.normalize(decodeURIComponent(urlPath.split("?")[0])).replace(/^(\.\.[/\\])+/, "");
+  const clean = path
+    .normalize(decodeURIComponent(urlPath.split("?")[0]))
+    .replace(/^(\.\.[/\\])+/, "");
   const candidates = [clean, `${clean}.html`, path.join(clean, "index.html")];
   for (const candidate of candidates) {
     const full = path.join(root, candidate);

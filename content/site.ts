@@ -513,6 +513,7 @@ export const site = {
     title: "Privacy policy",
     lastUpdatedLabel: "Last updated",
     lastUpdated: "November 27, 2026",
+    contactLine: "Questions or deletion requests:",
     sections: [
       {
         heading: "What we collect",
@@ -554,6 +555,11 @@ export const site = {
   },
 
   notFound: {
+    metadata: {
+      title: "Page not found | Proleptic Advisory",
+      description:
+        "This page does not exist. Return to the home page or take the AI Maturity Scorecard.",
+    },
     title: "This page arrived too early.",
     body: "It does not exist yet. Try the home page or take the scorecard.",
     home: "Home",
