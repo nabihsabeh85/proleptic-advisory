@@ -3,7 +3,6 @@ import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { RevealObserver } from "@/components/RevealObserver";
 import { site } from "@/content/site";
 import { env } from "@/lib/env";
 
@@ -45,7 +44,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
-        <RevealObserver />
         {env.analyticsToken ? (
           <script
             defer

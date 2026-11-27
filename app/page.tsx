@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/Button";
-import { CaseStudies } from "@/components/CaseStudies";
+import { CaseIndex } from "@/components/CaseIndex";
 import { DotList } from "@/components/DotList";
-import { Eyebrow } from "@/components/Eyebrow";
-import { FeatureGrid } from "@/components/FeatureGrid";
-import { Headshot } from "@/components/Headshot";
+import { Figure } from "@/components/Figure";
 import { Hero } from "@/components/Hero";
 import { LevelsDiagram } from "@/components/LevelsDiagram";
+import { RuleList } from "@/components/RuleList";
 import { Section } from "@/components/Section";
-import { StatCallout } from "@/components/StatCallout";
-import { StepCards } from "@/components/StepCards";
+import { SplitSection } from "@/components/SplitSection";
 import { site } from "@/content/site";
-import { env } from "@/lib/env";
 import { professionalServiceJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -23,15 +21,15 @@ export const metadata: Metadata = pageMetadata({
 
 export default function HomePage() {
   const {
+    pillars,
     problem,
     levels,
-    howItWorks,
+    howWeWork,
     whatWeBuild,
     whyProleptic,
-    speakingBand,
+    caseStudyBand,
     finalCta,
   } = site.home;
-  const hasAchievements = whyProleptic.achievements.length > 0;
 
   return (
     <>
@@ -41,115 +39,162 @@ export default function HomePage() {
       />
       <Hero />
 
-      <Section labelledBy="problem-title">
-        <div className="grid items-start gap-12 md:grid-cols-2 md:gap-16">
+      {/* Services as a numbered table of contents */}
+      <SplitSection id="pillars" eyebrow={pillars.eyebrow} title={pillars.title}>
+        <RuleList items={pillars.items} numbered />
+      </SplitSection>
+
+      {/* The problem: argument on the left, one large figure on the right */}
+      <Section labelledBy="problem-title" divider>
+        <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-20">
           <div>
-            <Eyebrow>{problem.eyebrow}</Eyebrow>
-            <h2 id="problem-title" className="text-h2 mt-4">
+            <p className="index-number uppercase">{problem.eyebrow}</p>
+            <h2 id="problem-title" className="text-h2 mt-4 max-w-[18ch]">
               {problem.title}
             </h2>
-            <DotList items={problem.points} className="mt-8" />
+            <DotList items={problem.points} className="mt-10" />
           </div>
-          <StatCallout
-            value={problem.stat}
-            text={problem.statText}
-            source={problem.source}
-            sourceHref={problem.sourceHref}
-          />
+          <figure className="rule pt-6 md:pt-8">
+            <p className="numeral text-[88px] md:text-[128px]">{problem.stat}</p>
+            <figcaption className="mt-6 max-w-[36ch]">
+              <p className="text-ink">{problem.statText}</p>
+              <p className="text-small mt-4">
+                <a
+                  className="link"
+                  href={problem.sourceHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {problem.source}
+                  <span className="sr-only"> {site.brand.opensInNewTab}</span>
+                </a>
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </Section>
 
-      <Section labelledBy="levels-title" divider>
-        <Eyebrow>{levels.eyebrow}</Eyebrow>
-        <h2 id="levels-title" className="text-h2 mt-4">
-          {levels.title}
+      {/* Method: four steps across, read like column headings */}
+      <Section labelledBy="how-title" divider>
+        <p className="index-number uppercase">{howWeWork.eyebrow}</p>
+        <h2 id="how-title" className="text-h2 mt-4 max-w-[22ch]">
+          {howWeWork.title}
         </h2>
-        <LevelsDiagram className="mt-12" />
-        <p className="measure mt-10">{levels.note}</p>
-        <Button href={levels.cta.href} className="mt-6">
+        <ol
+          role="list"
+          className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {howWeWork.steps.map((step, index) => (
+            <li key={step.title} className="rule pt-5">
+              <span className="index-number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-4 font-serif text-[26px] leading-[1.2] font-medium text-ink">
+                <span className="sr-only">Step {index + 1}: </span>
+                {step.title}
+              </h3>
+              <p className="mt-3 text-[16px]">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* What we build: two ruled columns, no icons */}
+      <SplitSection
+        id="build"
+        eyebrow={whatWeBuild.eyebrow}
+        title={whatWeBuild.title}
+        intro={whatWeBuild.note}
+      >
+        <RuleList items={whatWeBuild.items} columns={2} />
+      </SplitSection>
+
+      {/* Case studies: an index, dark */}
+      <SplitSection
+        id="cases"
+        eyebrow={caseStudyBand.eyebrow}
+        title={caseStudyBand.title}
+        intro={caseStudyBand.body}
+        tone="ink"
+        divider={false}
+      >
+        <CaseIndex slugs={caseStudyBand.slugs} tone="dark" />
+        <p className="mt-8">
+          <Link
+            href={caseStudyBand.cta.href}
+            className="inline-flex min-h-11 items-center font-semibold text-paper underline decoration-coral decoration-2 underline-offset-[4px]"
+          >
+            {caseStudyBand.cta.label}
+            <span aria-hidden="true" className="ml-2">
+              →
+            </span>
+          </Link>
+        </p>
+      </SplitSection>
+
+      {/* Maturity levels */}
+      <Section labelledBy="levels-title">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div>
+            <p className="index-number uppercase">{levels.eyebrow}</p>
+            <h2 id="levels-title" className="text-h2 mt-4">
+              {levels.title}
+            </h2>
+          </div>
+          <p className="max-w-[40ch] md:text-right">{levels.note}</p>
+        </div>
+        <LevelsDiagram className="mt-14" />
+        <Button href={levels.cta.href} variant="secondary" className="mt-12">
           {levels.cta.label}
         </Button>
       </Section>
 
-      <Section labelledBy="how-title" divider>
-        <Eyebrow>{howItWorks.eyebrow}</Eyebrow>
-        <h2 id="how-title" className="text-h2 mt-4">
-          {howItWorks.title}
-        </h2>
-        <div className="mt-12">
-          <StepCards steps={howItWorks.steps} />
-        </div>
-      </Section>
+      {/* Why: principles as a numbered list */}
+      <SplitSection
+        id="why"
+        eyebrow={whyProleptic.eyebrow}
+        title={whyProleptic.title}
+        intro={whyProleptic.body}
+      >
+        <Figure photo={site.photos.home} className="mb-12" />
+        <RuleList
+          items={whyProleptic.points.map((point) => {
+            const [title, ...rest] = point.split(". ");
+            return { title, body: rest.join(". ") };
+          })}
+          numbered
+        />
+        <p className="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-3">
+          <Link href={whyProleptic.link.href} className="link font-semibold">
+            {whyProleptic.link.label}
+          </Link>
+          <span className="text-small italic">{whyProleptic.nameNote}</span>
+        </p>
+      </SplitSection>
 
-      <Section labelledBy="build-title" divider>
-        <Eyebrow>{whatWeBuild.eyebrow}</Eyebrow>
-        <h2 id="build-title" className="text-h2 mt-4 max-w-[24ch]">
-          {whatWeBuild.title}
-        </h2>
-        <div className="mt-12">
-          <FeatureGrid items={whatWeBuild.items} />
-        </div>
-        <p className="measure mt-10">{whatWeBuild.note}</p>
-      </Section>
-
-      <Section labelledBy="why-title" divider>
-        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,400px)_1fr] md:gap-16">
-          <Headshot alt={whyProleptic.headshotAlt} className="max-w-[400px]" />
+      {/* Close */}
+      <Section tone="ink" labelledBy="final-cta-title" divider={false}>
+        <div className="grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-20">
           <div>
-            <Eyebrow>{whyProleptic.eyebrow}</Eyebrow>
-            <h2 id="why-title" className="text-h2 mt-4">
-              {whyProleptic.title}
+            <h2
+              id="final-cta-title"
+              className="text-h2 max-w-[18ch] text-paper md:text-[48px]"
+            >
+              {finalCta.title}
             </h2>
-            <p className="measure mt-6">{whyProleptic.body}</p>
-            {hasAchievements ? (
-              <DotList items={whyProleptic.achievements} className="mt-8" />
-            ) : null}
-            <p className="text-small mt-8 italic">{whyProleptic.nameNote}</p>
-            <p className="mt-6">
-              <a
-                className="link inline-flex min-h-11 items-center font-semibold"
-                href={whyProleptic.link.href}
-              >
-                {whyProleptic.link.label}
-              </a>
-            </p>
+            <p className="mt-5 max-w-[48ch] text-mist">{finalCta.body}</p>
           </div>
-        </div>
-      </Section>
-
-      <CaseStudies items={site.caseStudies} />
-
-      <Section tone="ink" labelledBy="speaking-band-title">
-        <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-16">
-          <div>
-            <h2 id="speaking-band-title" className="text-h2 max-w-[20ch] text-paper">
-              {speakingBand.title}
-            </h2>
-            <p className="measure mt-4 text-paper">{speakingBand.body}</p>
-          </div>
-          <div>
-            <Button href={speakingBand.cta.href} variant="onDark">
-              {speakingBand.cta.label}
+          <div className="flex flex-col items-start gap-5 md:items-end">
+            <Button href={finalCta.primary.href} variant="onDark">
+              {finalCta.primary.label}
             </Button>
+            <Link
+              href={finalCta.secondary.href}
+              className="inline-flex min-h-11 items-center font-semibold text-paper underline decoration-coral decoration-2 underline-offset-[4px]"
+            >
+              {finalCta.secondary.label}
+            </Link>
           </div>
-        </div>
-      </Section>
-
-      <Section labelledBy="final-cta-title">
-        <h2 id="final-cta-title" className="text-h2 max-w-[24ch]">
-          {finalCta.title}
-        </h2>
-        <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
-          <Button href={finalCta.primary.href}>{finalCta.primary.label}</Button>
-          <a
-            className="link inline-flex min-h-11 items-center font-semibold"
-            href={env.bookingReview}
-            {...(/^https?:/i.test(env.bookingReview)
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-          >
-            {finalCta.secondary.label}
-          </a>
         </div>
       </Section>
     </>

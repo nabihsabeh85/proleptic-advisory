@@ -1,27 +1,47 @@
 import { Button } from "@/components/Button";
-import { Eyebrow } from "@/components/Eyebrow";
+import { Ledger } from "@/components/Ledger";
 import { site } from "@/content/site";
 
+/**
+ * Two columns: the claim on the left, the evidence on the right. The ledger
+ * does the work a hero image would do on a site that had one.
+ */
 export function Hero() {
-  const { hero } = site.home;
+  const { hero, stats } = site.home;
   return (
-    <section aria-labelledby="hero-title" className="bg-paper pt-[72px] md:pt-[112px]">
+    <section
+      aria-labelledby="hero-title"
+      className="bg-paper pt-14 pb-20 md:pt-24 md:pb-28"
+    >
       <div className="container-page">
-        <Eyebrow>{hero.eyebrow}</Eyebrow>
-        <h1 id="hero-title" className="text-display mt-6 max-w-[20ch] md:max-w-[22ch]">
-          {hero.title}
-        </h1>
-        <p className="text-body-lg measure mt-6">{hero.body}</p>
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <Button href={hero.primary.href}>{hero.primary.label}</Button>
-          <Button href={hero.secondary.href} variant="secondary">
-            {hero.secondary.label}
-          </Button>
-        </div>
+        <div className="grid gap-14 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-20 lg:gap-28">
+          <div>
+            <p className="index-number uppercase">{hero.eyebrow}</p>
+            <h1
+              id="hero-title"
+              className="text-display mt-7 max-w-[16ch] text-[44px] md:text-[68px] lg:text-[76px]"
+            >
+              {hero.title}
+            </h1>
+            <p className="text-body-lg mt-8 max-w-[52ch]">{hero.body}</p>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <Button href={hero.primary.href}>{hero.primary.label}</Button>
+              <a
+                href={hero.secondary.href}
+                className="link inline-flex min-h-11 items-center font-semibold"
+              >
+                {hero.secondary.label}
+                <span aria-hidden="true" className="ml-2">
+                  →
+                </span>
+              </a>
+            </div>
+          </div>
 
-        <div className="mt-[72px] flex items-center md:mt-[112px]" aria-hidden="true">
-          <span className="h-px flex-1 bg-ink" />
-          <span className="dot ml-3 size-2" />
+          <div className="md:pt-3">
+            <p className="index-number uppercase">{stats.eyebrow}</p>
+            <Ledger items={stats.items} caption={stats.note} className="mt-5" />
+          </div>
         </div>
       </div>
     </section>

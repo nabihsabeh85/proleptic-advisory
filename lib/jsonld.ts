@@ -9,13 +9,18 @@ export function professionalServiceJsonLd(): string {
     url: env.siteUrl,
     email: env.contactEmail,
     description: site.home.metadata.description,
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Miami-Dade County" },
-      { "@type": "AdministrativeArea", name: "Broward County" },
-      { "@type": "AdministrativeArea", name: "Palm Beach County" },
-      { "@type": "AdministrativeArea", name: "Florida" },
+    areaServed: "Worldwide",
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "FL",
+      addressCountry: "US",
+    },
+    knowsAbout: [
+      "Artificial intelligence",
+      "AI agents",
+      "AI training",
+      "Managed AI services",
     ],
-    founder: { "@type": "Person", name: site.brand.founder },
     ...(env.linkedinUrl ? { sameAs: [env.linkedinUrl] } : {}),
   };
   return JSON.stringify(data).replace(/</g, "\\u003c");

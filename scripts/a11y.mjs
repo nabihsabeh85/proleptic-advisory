@@ -8,7 +8,10 @@ const chrome = process.env.CHROME_PATH ?? "/usr/local/bin/google-chrome";
 const paths = [
   "/",
   "/scorecard",
-  "/speaking",
+  "/solutions",
+  "/training",
+  "/support",
+  "/case-studies",
   "/about",
   "/contact",
   "/privacy",

@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const REQUIRED_FORMS = [
   "NEXT_PUBLIC_FORM_SCORECARD",
-  "NEXT_PUBLIC_FORM_TALK",
   "NEXT_PUBLIC_FORM_CONTACT",
 ] as const;
 

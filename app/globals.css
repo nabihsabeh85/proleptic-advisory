@@ -11,8 +11,8 @@
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-control: 6px;
-  --radius-card: 12px;
+  --radius-control: 3px;
+  --radius-card: 4px;
 
   --container-page: 1120px;
 }
@@ -134,6 +134,39 @@
     background: var(--color-coral);
   }
 
+  .numeral {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--color-ink);
+  }
+
+  .running-head {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+
+  .index-number {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-slate);
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-ink);
+  }
+  .rule-soft {
+    border-top: 1px solid var(--color-mist);
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
@@ -205,18 +238,7 @@
     border-width: 2px;
   }
 
-  [data-reveal] {
-    transition:
-      opacity 250ms ease,
-      transform 250ms ease;
-  }
-  .reveal-hidden {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    [data-reveal],
     .btn {
       transition: none;
     }

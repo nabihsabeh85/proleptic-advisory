@@ -3,7 +3,17 @@ import { env } from "@/lib/env";
 
 export const dynamic = "force-static";
 
-const PATHS = ["/", "/scorecard", "/speaking", "/about", "/contact", "/privacy"] as const;
+const PATHS = [
+  "/",
+  "/solutions",
+  "/training",
+  "/support",
+  "/case-studies",
+  "/scorecard",
+  "/about",
+  "/contact",
+  "/privacy",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

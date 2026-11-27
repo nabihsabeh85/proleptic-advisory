@@ -23,7 +23,6 @@ export function Section({
   children,
   id,
   tone = "paper",
-  reveal = true,
   divider = false,
   labelledBy,
   className = "",
@@ -33,7 +32,6 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      data-reveal={reveal ? "" : undefined}
       className={`${TONES[tone]} py-[72px] md:py-[112px] ${divider ? "border-t border-mist" : ""} ${className}`}
     >
       <div className={`container-page ${innerClassName}`}>{children}</div>
