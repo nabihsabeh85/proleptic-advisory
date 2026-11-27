@@ -1,0 +1,26 @@
+{
+  "light": {
+    "png": {
+      "width": 466,
+      "height": 168
+    }
+  },
+  "reverse": {
+    "png": {
+      "width": 477,
+      "height": 168
+    }
+  },
+  "black": {
+    "png": {
+      "width": 471,
+      "height": 168
+    }
+  },
+  "monogram": {
+    "png": {
+      "width": 146,
+      "height": 168
+    }
+  }
+}

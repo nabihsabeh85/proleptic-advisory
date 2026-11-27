@@ -1,0 +1,18 @@
+---
+description: Proleptic Advisory site rules
+alwaysApply: true
+---
+
+- Stack: Next.js (latest stable, App Router), TypeScript in strict mode, Tailwind CSS. Static export (output: 'export'). No server code, no API routes.
+- All website text lives in content/site.ts. Components read from it. Never hard-code copy inside components.
+- Never invent testimonials, client names, statistics, logos of clients, awards, or credentials. Use the TODO(nabih) marker for anything the owner must supply.
+- A section whose content array is empty must not render at all (no empty headings, no "coming soon").
+- Do not use stock photos, robots, brains, circuit boards, sparkles, glowing nodes, or neon gradients.
+- Do not use third-party company logos (Microsoft, Google, Anthropic, OpenAI). Product names in plain text are fine.
+- Accessibility: WCAG 2.2 AA. Every interactive element is keyboard reachable with a visible focus ring.
+- Mobile first. Test every component at 375 px, 768 px, and 1280 px.
+- Respect prefers-reduced-motion. No animation longer than 300 ms.
+- No cookies, no cookie banner, no third-party trackers. Analytics is Cloudflare Web Analytics only.
+- Do not add a dependency that is not listed in SPEC.md Section 3 without asking.
+- Use the design tokens in SPEC.md Section 5. Do not introduce new colors or fonts.
+- Keep components small and named for what they show (Hero, LevelsDiagram, TalkRequestForm).
