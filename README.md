@@ -69,3 +69,46 @@ npm run a11y        # pa11y (axe + htmlcs) on every page at 375 and 1280 px
 ## Deploying
 
 See [DEPLOY.md](DEPLOY.md).
+
+## Accounts and services
+
+Everything the site and the company email depend on. Login emails and passwords are deliberately not listed here because this repository is public; keep them in a password manager.
+
+| Service              | What it does                                                                                                                                       | Where to manage it                            |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| **Porkbun**          | Registrar for `prolepticadvisory.com`. Nameservers point to Cloudflare, so DNS is **not** edited at Porkbun.                                       | porkbun.com → Domain Management               |
+| **Cloudflare**       | DNS for the domain, and **Cloudflare Pages** hosting (project `proleptic-advisory`, `proleptic-advisory.pages.dev`). Signs in with Google.         | dash.cloudflare.com → `prolepticadvisory.com` |
+| **GitHub**           | Source code, `nabihsabeh85/proleptic-advisory`. Every push to `main` deploys to production through Cloudflare Pages.                               | github.com/nabihsabeh85/proleptic-advisory    |
+| **Google Workspace** | Company email. `prolepticadvisory.com` is a **secondary domain** on the existing `nabihsabeh.com` Workspace, so there is no separate subscription. | admin.google.com → Account → Domains          |
+| **Unsplash**         | Source of the five site photographs (free license, credits in `content/site.ts` under `photos`). No account needed.                                | unsplash.com                                  |
+
+### Email addresses
+
+| Address                       | Type                                                                                                                                |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `nabih@prolepticadvisory.com` | Main mailbox / login on the domain                                                                                                  |
+| `hello@prolepticadvisory.com` | Alias of Nabih's user; mail lands in the same inbox. This is the public address on the site (`NEXT_PUBLIC_CONTACT_EMAIL` fallback). |
+
+To send as `hello@`: Gmail → Settings → Accounts → Send mail as.
+
+### DNS records (Cloudflare)
+
+| Type  | Name                | Value                                                      | Purpose                                                                                              |
+| ----- | ------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| CNAME | `@`                 | `proleptic-advisory.pages.dev` (proxied)                   | Website                                                                                              |
+| CNAME | `www`               | `proleptic-advisory.pages.dev` (proxied)                   | Website                                                                                              |
+| MX    | `@`                 | `smtp.google.com`, priority 1                              | Google receives the domain's email                                                                   |
+| TXT   | `@`                 | `v=spf1 include:_spf.google.com ~all`                      | SPF: Google may send for the domain                                                                  |
+| TXT   | `@`                 | `google-site-verification=…`                               | Proves domain ownership to Google. Do not delete.                                                    |
+| TXT   | `google._domainkey` | `v=DKIM1; k=rsa; p=…`                                      | DKIM: Google signs outgoing mail. Generated in admin.google.com → Apps → Gmail → Authenticate email. |
+| TXT   | `_dmarc`            | `v=DMARC1; p=none; rua=mailto:nabih@prolepticadvisory.com` | DMARC in report-only mode. Tighten to `p=quarantine` once reports look clean.                        |
+
+Porkbun's email forwarding records (`fwd1/fwd2.porkbun.com` MX and the Porkbun SPF) were removed when Google mail was set up.
+
+### Still to set up
+
+- [ ] **Formspree** (formspree.io): two forms, "Website contact" and "Scorecard results", with the restricted domain set to `prolepticadvisory.com`. Put the endpoints in `NEXT_PUBLIC_FORM_CONTACT` and `NEXT_PUBLIC_FORM_SCORECARD`.
+- [ ] **Google Calendar appointment schedule**: "30-minute scoping call" on `nabih@prolepticadvisory.com`, with Google Meet. Put the booking link in `NEXT_PUBLIC_BOOKING_URL_REVIEW`.
+- [ ] **Cloudflare Pages environment variables**: add the values above (Production and Preview), then Deployments → Retry deployment. Delete `NEXT_PUBLIC_FORM_TALK` and `NEXT_PUBLIC_BOOKING_URL_TALK` if present.
+- [ ] **Cloudflare Web Analytics**: optional; token goes in `NEXT_PUBLIC_CF_ANALYTICS_TOKEN`.
+- [ ] **LinkedIn company page**: optional; URL goes in `NEXT_PUBLIC_LINKEDIN_URL`.

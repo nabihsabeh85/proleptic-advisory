@@ -167,6 +167,85 @@
     border-top: 1px solid var(--color-mist);
   }
 
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes bar-in {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .animate-panel {
+    animation: panel-in 220ms ease-out both;
+  }
+  .animate-bar {
+    animation: bar-in 300ms ease-out 80ms both;
+  }
+
+  .range {
+    appearance: none;
+    height: 24px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      var(--color-ink) var(--fill, 50%),
+      var(--color-mist) var(--fill, 50%)
+    );
+  }
+  .range::-moz-range-track {
+    height: 2px;
+    background: var(--color-mist);
+  }
+  .range::-moz-range-progress {
+    height: 2px;
+    background: var(--color-ink);
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -9px;
+    border-radius: 9999px;
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+  }
+  .range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 2px;
+  }
+  .range:active::-webkit-slider-thumb {
+    background: var(--color-coral);
+    border-color: var(--color-coral);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-panel,
+    .animate-bar {
+      animation: none;
+    }
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
@@ -241,10 +320,6 @@
   @media (prefers-reduced-motion: reduce) {
     .btn {
       transition: none;
-    }
-    .reveal-hidden {
-      opacity: 1;
-      transform: none;
     }
   }
 }

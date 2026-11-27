@@ -143,9 +143,9 @@ export const site = {
     hero: {
       eyebrow: "AI SOLUTIONS, TRAINING, AND SUPPORT",
       title: "AI that shows up in the numbers.",
-      body: "Proleptic Advisory helps organizations turn AI investment into measured results. We build agents on the platforms you already own, train your people to run them, and support them in production, with hours saved reported every month.",
-      primary: { label: "Book a scoping call", href: "/contact" },
-      secondary: { label: "See the case studies", href: "/case-studies" },
+      body: "We build AI agents on the platforms you already own, train your people to run them, and report the hours they give back.",
+      primary: { label: "See the case studies", href: "/case-studies" },
+      secondary: { label: "Take the 3-minute AI scorecard", href: "/scorecard" },
     },
     stats: {
       eyebrow: "RESULTS IN NUMBERS",
@@ -170,41 +170,152 @@ export const site = {
       ] as Stat[],
       note: "Figures come from client baselines, sign-offs, and pilot records. Pilot and target figures are labeled as such in each case study.",
     },
-    pillars: {
+    services: {
       eyebrow: "WHAT WE DO",
       title: "Three ways we work with you.",
+      tabsLabel: "Services",
       items: [
         {
-          title: "AI Solutions",
-          body: "We design and build AI agents for the work that eats your teams' weeks: document processing, questionnaires, contract review, employee support, and reporting. Built on Microsoft Copilot Studio, Claude, or Google Gemini, and tested against your real documents.",
-          link: { label: "Explore solutions", href: "/solutions" },
+          id: "solutions",
+          label: "AI Solutions",
+          summary:
+            "Agents that finish real back-office tasks end to end, built and tested in four to six weeks.",
+          points: [
+            "Document translation and extraction",
+            "Investor, vendor, and security questionnaires",
+            "Contract first-pass review",
+            "Employee and HR support",
+          ],
+          link: { label: "Explore AI Solutions", href: "/solutions" },
         },
         {
-          title: "Training & Enablement",
-          body: "Academies, builder certification, and coaching so your people can build and run agents without us. Executive briefings for leaders who need to set direction and governance.",
-          link: { label: "Explore training", href: "/training" },
+          id: "training",
+          label: "Training",
+          summary:
+            "Your people learn to build, run, and govern agents, so the capability stays in-house.",
+          points: [
+            "Copilot Studio, Claude, and Gemini academies",
+            "Builder certification",
+            "Coaching and weekly office hours",
+            "Executive briefings",
+          ],
+          link: { label: "Explore Training", href: "/training" },
         },
         {
-          title: "Support & Managed AI",
-          body: "Monitoring, maintenance, and monthly value reporting for every agent in production. A named owner on your side, a named engineer on ours, and a number your leadership can check.",
-          link: { label: "Explore support", href: "/support" },
+          id: "support",
+          label: "Support",
+          summary:
+            "Every agent in production is monitored, checked, and reported on each month.",
+          points: [
+            "Monitoring and maintenance",
+            "Monthly accuracy checks",
+            "A one-page value report",
+            "One new automation a month",
+          ],
+          link: { label: "Explore Support", href: "/support" },
         },
       ],
     },
-    problem: {
-      eyebrow: "THE AI GAP",
-      title: "Most AI pilots stall before they pay off.",
-      stat: "About 5%",
-      statText:
-        "of enterprise AI pilots reach rapid revenue growth. Most stall with no measurable effect on profit.",
-      source: "Source: MIT NANDA, The GenAI Divide: State of AI in Business 2025.",
-      sourceHref:
-        "https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html",
-      points: [
-        "Budgets go to visible tools. The biggest returns come from back-office work.",
-        "Generic chat tools do not fit how teams actually work.",
-        "Nobody records the baseline, so nobody can prove the value.",
-        "Projects stall for months because no one owns the agent after launch.",
+    explorer: {
+      eyebrow: "CASE STUDIES",
+      title: "Before and after.",
+      intro: "Five engagements. Pick one.",
+      tabsLabel: "Case studies",
+      before: "Before",
+      after: "After",
+      built: "What we built",
+      readMore: "Read the full case study",
+      allLink: { label: "All case studies", href: "/case-studies" },
+      items: [
+        {
+          slug: "tax-translation",
+          label: "Tax",
+          before: "3 to 8 hours to translate each foreign-language filing by hand.",
+          after: "15 minutes, with the layout kept and the figures in Excel.",
+          compare: {
+            beforeMinutes: 330,
+            afterMinutes: 15,
+            beforeLabel: "3–8 h",
+            afterLabel: "15 min",
+          },
+        },
+        {
+          slug: "investor-questionnaires",
+          label: "Finance",
+          before:
+            "4 to 8 hours a week drafting due diligence answers from scattered sources.",
+          after:
+            "About 90% of answers right on the first pass, and 200 to 400 analyst hours a year returned.",
+        },
+        {
+          slug: "nda-review",
+          label: "Legal",
+          before: "45 to 90 minutes for every NDA first pass, around 350 a month.",
+          after:
+            "4 minutes per first pass, with a tracked-changes redline. Pilot figure.",
+          compare: {
+            beforeMinutes: 67.5,
+            afterMinutes: 4,
+            beforeLabel: "45–90 min",
+            afterLabel: "4 min",
+          },
+        },
+        {
+          slug: "hr-policy-agent",
+          label: "HR",
+          before: "A project that had stalled for four months.",
+          after:
+            "Pilot in one month, with a target of about 10,000 HR cases a year deflected.",
+        },
+        {
+          slug: "agent-delivery-program",
+          label: "Program",
+          before: "No agent team or lifecycle, and requests queued for months.",
+          after: "10 agents in delivery across five business units within five months.",
+        },
+      ],
+    },
+    estimator: {
+      eyebrow: "ESTIMATE",
+      title: "What would one agent give back?",
+      intro: "Pick one manual task. Adjust the numbers to match your team.",
+      fields: {
+        people: "People doing this task",
+        hours: "Hours each spends on it per week",
+        share: "Share of that time an agent removes",
+        rate: "Loaded hourly cost (USD)",
+      },
+      results: {
+        hours: "Hours back per year",
+        value: "Value per year",
+      },
+      note: "An estimate, not a quote. Assumes 46 working weeks. In our case studies, first-pass time fell from hours to minutes; 50% is a deliberately conservative default.",
+      cta: { label: "Bring this number to a scoping call", href: "/contact" },
+    },
+    howWeWork: {
+      eyebrow: "HOW WE WORK",
+      title: "Request to working agent in six weeks.",
+      steps: [
+        {
+          when: "Week 0",
+          title: "Discover",
+          body: "Agree the result and record today's baseline.",
+        },
+        {
+          when: "Weeks 1–5",
+          title: "Build",
+          body: "Build on your platform, test on your documents.",
+        },
+        {
+          when: "Alongside",
+          title: "Train",
+          body: "Your builders and users learn as we go.",
+        },
+        {
+          when: "Week 6",
+          title: "Hand over",
+          body: "A named owner and a number to report monthly.",
+        },
       ],
     },
     levels: {
@@ -239,85 +350,30 @@ export const site = {
       note: "Most organizations we meet are at Level 1 or 2. The scorecard tells you where you are in three minutes.",
       cta: { label: "Find your level", href: "/scorecard" },
     },
-    howWeWork: {
-      eyebrow: "HOW WE WORK",
-      title: "Four steps, and your team is in every one.",
-      steps: [
-        {
-          title: "Discover",
-          body: "We sit with the people who do the work, agree the business result with their leader, and record how long the task takes today.",
-        },
-        {
-          title: "Build",
-          body: "We build on the platform you already own and test against real documents. Each agent goes from request to working build in four to six weeks.",
-        },
-        {
-          title: "Train",
-          body: "We teach your builders and your business users: courses, certification, office hours, and a recorded walkthrough for every agent.",
-        },
-        {
-          title: "Hand over",
-          body: "A named owner in your business runs the agent, with documentation, a support line to us, and a number to report each month.",
-        },
-      ],
-    },
-    whatWeBuild: {
-      eyebrow: "WHAT WE BUILD",
-      title: "Agents for the work that eats your teams' weeks.",
-      items: [
-        {
-          title: "Document translation and extraction",
-          body: "Translates filings and contracts while keeping the original layout, and lifts the figures into Excel.",
-        },
-        {
-          title: "Questionnaires and due diligence",
-          body: "Answers investor, vendor, and security questionnaires from approved sources, with a citation on every answer.",
-        },
-        {
-          title: "Contract first-pass review",
-          body: "Scores each clause against your playbook and returns a tracked-changes redline with a comment on every change.",
-        },
-        {
-          title: "Employee and HR support",
-          body: "Answers policy questions from approved sources for the employee's country, and opens a case when a person must act.",
-        },
-        {
-          title: "Shared inbox triage",
-          body: "Sorts incoming requests, drafts replies for staff to approve, and routes exceptions to a named owner.",
-        },
-        {
-          title: "Reporting and summaries",
-          body: "Builds the weekly report from your systems, writes the summary, and turns meeting recordings into decisions and tasks.",
-        },
-      ] as Feature[],
-      note: "We build on the tools you already pay for: Microsoft 365 Copilot and Copilot Studio, Claude, Google Workspace with Gemini, and ServiceNow.",
-    },
     whyProleptic: {
       eyebrow: "WHY PROLEPTIC",
-      title: "Enterprise delivery discipline, without the enterprise timeline.",
-      body: "Our team built an enterprise AI agent program from zero: lifecycle, environments, certification, and ten agents in delivery across five business units in five months. We bring that playbook to every client, from growing companies to global enterprises, with a measured result at the end of every engagement.",
+      title: "Enterprise discipline, without the enterprise timeline.",
       points: [
-        "Baseline first. We record how long the task takes today before we build anything.",
-        "Test before release. An agent ships only when it stops inventing answers.",
-        "People decide. Agents draft, flag, and route. Your experts make the call.",
-        "Report the value. Hours saved per agent, converted to dollars, reported to your leadership.",
+        { title: "Baseline first", body: "We measure today before we build anything." },
+        {
+          title: "Test before release",
+          body: "An agent ships only when it stops inventing answers.",
+        },
+        {
+          title: "People decide",
+          body: "Agents draft, flag, and route. Your experts make the call.",
+        },
+        {
+          title: "Report the value",
+          body: "Hours saved per agent, in dollars, every month.",
+        },
       ],
-      nameNote:
-        "Proleptic comes from the Greek prolepsis: acting on the future before it arrives.",
       link: { label: "About the firm", href: "/about" },
     },
-    caseStudyBand: {
-      eyebrow: "CASE STUDIES",
-      title: "AI agents that reached production.",
-      body: "Five engagements across tax, finance, legal, HR, and a company-wide delivery program.",
-      slugs: ["tax-translation", "investor-questionnaires", "nda-review"],
-      cta: { label: "Read all case studies", href: "/case-studies" },
-    },
     finalCta: {
-      title: "Bring one manual process to a 30-minute scoping call.",
-      body: "We will tell you whether an agent fits, what it would take, and what you should measure.",
+      title: "Bring one manual process to a 30-minute call.",
+      body: "We'll tell you whether an agent fits and what to measure.",
       primary: { label: "Book a scoping call", href: "/contact" },
-      secondary: { label: "Or take the 3-minute AI scorecard", href: "/scorecard" },
     },
   },
 
@@ -526,7 +582,7 @@ export const site = {
     hero: {
       eyebrow: "AI SOLUTIONS",
       title: "AI agents built for your workflows, on the platforms you already own.",
-      body: "We design, build, and certify AI agents that finish real tasks end to end. Every build starts with a baseline, is tested against your real documents, and ends with a number your leadership can check.",
+      body: "AI agents that finish real tasks end to end, tested on your documents and measured against a baseline.",
       cta: { label: "Book a scoping call", href: "/contact" },
     },
     outcomes: {
@@ -535,13 +591,12 @@ export const site = {
         "A working agent in four to six weeks, not a slide deck about one.",
         "A measured result: hours saved per agent, against a baseline your team recorded.",
         "Agents that only answer from approved sources, with citations, and route the rest to a person.",
-        "Your team owns the agent, the documentation, and the environment. No lock-in.",
       ],
     },
     photo: photos.solutions,
     offerings: {
       title: "Where we focus",
-      body: "Our agents target the back-office work that absorbs skilled hours: reading, translating, drafting, checking, and routing.",
+      body: "Back-office work that absorbs skilled hours.",
       items: [
         {
           title: "Document translation and extraction",
@@ -611,7 +666,7 @@ export const site = {
     hero: {
       eyebrow: "TRAINING & ENABLEMENT",
       title: "Your people learn to build and run the agents.",
-      body: "An agent nobody in your organization can maintain is a liability. We train your builders, your business users, and your leaders, so the capability stays with you after we leave.",
+      body: "We train your builders, users, and leaders so the capability stays with you after we leave.",
       cta: { label: "Ask about a program", href: "/contact" },
     },
     outcomes: {
@@ -620,13 +675,12 @@ export const site = {
         "Internal builders who can take an agent from requirements to certified release.",
         "Business users who know what the agent will and will not do, and what to check.",
         "Leaders with a shared language for AI maturity, governance, and value.",
-        "Curriculum your corporate university or learning team can run on its own.",
       ],
     },
     photo: photos.training,
     offerings: {
       title: "Programs",
-      body: "Every program is hands-on and uses your own documents and platforms. We adapt the curriculum to your learning systems and run it alongside your internal teams.",
+      body: "Hands-on, on your own documents and platforms.",
       items: [
         {
           title: "Platform academies",
@@ -675,7 +729,7 @@ export const site = {
     hero: {
       eyebrow: "SUPPORT & MANAGED AI",
       title: "Agents in production, looked after every month.",
-      body: "Launch is the start, not the finish. Sources change, platforms update, and accuracy drifts. Our support program keeps every agent working, measured, and reported to your leadership.",
+      body: "Sources change and accuracy drifts. We keep every agent working, measured, and reported each month.",
       cta: { label: "Talk to us about support", href: "/contact" },
     },
     outcomes: {
@@ -684,13 +738,12 @@ export const site = {
         "A named engineer who knows your agents and a response time you can hold us to.",
         "Monthly accuracy checks against the targets set before each build.",
         "A monthly value report: hours saved per agent, converted to dollars.",
-        "A ranked backlog of the next automation candidates, so the program keeps growing.",
       ],
     },
     photo: photos.support,
     offerings: {
       title: "What support covers",
-      body: "We support agents we built and agents you built. Each plan has a named business owner on your side and a named engineer on ours.",
+      body: "For agents we built and agents you built.",
       items: [
         {
           title: "Monitoring and maintenance",

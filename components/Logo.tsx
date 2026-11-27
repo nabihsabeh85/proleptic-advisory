@@ -17,7 +17,7 @@ const FILES: Record<Variant, string> = {
 
 const SIZE_CLASSES: Record<Size, string> = {
   sm: "h-[30px]",
-  md: "h-[30px] md:h-9",
+  md: "h-12 md:h-16",
   lg: "h-12 md:h-16",
 };
 
