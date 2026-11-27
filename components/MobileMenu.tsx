@@ -11,20 +11,24 @@ import { env } from "@/lib/env";
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function MobileMenu() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [openedAt, setOpenedAt] = useState<string | null>(null);
+  const open = openedAt === pathname;
+  const setOpen = useCallback(
+    (value: boolean) => setOpenedAt(value ? pathname : null),
+    [pathname],
+  );
   const wrapperRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const close = useCallback((returnFocus: boolean) => {
-    setOpen(false);
-    if (returnFocus) toggleRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const close = useCallback(
+    (returnFocus: boolean) => {
+      setOpen(false);
+      if (returnFocus) toggleRef.current?.focus();
+    },
+    [setOpen],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -68,7 +72,7 @@ export function MobileMenu() {
       document.removeEventListener("keydown", onKeyDown);
       mq.removeEventListener("change", onChange);
     };
-  }, [open, close]);
+  }, [open, close, setOpen]);
 
   return (
     <div ref={wrapperRef} className="md:hidden">
