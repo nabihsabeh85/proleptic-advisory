@@ -23,9 +23,9 @@ export default function PrivacyPage() {
           {lastUpdatedLabel}: {lastUpdated}
         </p>
         <div className="mt-12 space-y-10">
-          {sections.map((section) => (
-            <section key={section.heading} aria-labelledby={`privacy-${section.heading}`}>
-              <h2 id={`privacy-${section.heading}`} className="text-h3">
+          {sections.map((section, index) => (
+            <section key={section.heading} aria-labelledby={`privacy-section-${index}`}>
+              <h2 id={`privacy-section-${index}`} className="text-h3">
                 {section.heading}
               </h2>
               {section.body.map((paragraph) => (

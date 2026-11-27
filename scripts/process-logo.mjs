@@ -105,7 +105,14 @@ function boundingBox({ data, width, height }, maxX = width) {
   return { left: minX, top: minY, width: maxXFound - minX + 1, height: maxY - minY + 1 };
 }
 
-async function exportTransparent({ file, foregrounds, name, maxX, height = LOGO_HEIGHT, dir = out }) {
+async function exportTransparent({
+  file,
+  foregrounds,
+  name,
+  maxX,
+  height = LOGO_HEIGHT,
+  dir = out,
+}) {
   const matted = matte(await loadRaw(src(file)), foregrounds);
   const box = boundingBox(matted, maxX);
   const resized = await sharp(matted.data, {

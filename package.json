@@ -15,7 +15,8 @@
     "headshot": "node scripts/process-headshot.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "preview": "node scripts/serve.mjs",
-    "og": "node scripts/generate-og.mjs"
+    "og": "node scripts/generate-og.mjs",
+    "a11y": "node scripts/a11y.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.82.0",
@@ -30,6 +31,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "pa11y": "^10.0.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",

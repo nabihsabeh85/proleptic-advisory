@@ -35,6 +35,7 @@ export function ScorecardResult({ answers, onRetake }: ScorecardResultProps) {
         {fill(ui.scoreLine, { score, total: TOTAL_QUESTIONS })}
       </p>
 
+      <h2 className="sr-only">{site.home.levels.title}</h2>
       <LevelsDiagram highlight={level.level} className="mt-10" />
 
       <p className="text-body-lg measure mt-10 text-ink">{level.description}</p>

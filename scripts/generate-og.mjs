@@ -10,7 +10,9 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const tagline = "Act before the future arrives.";
 
-const logo = await sharp(path.join(root, "brand-source", "derived", "logo-reverse-hires.png"))
+const logo = await sharp(
+  path.join(root, "brand-source", "derived", "logo-reverse-hires.png"),
+)
   .resize({ width: 640 })
   .toBuffer({ resolveWithObject: true });
 

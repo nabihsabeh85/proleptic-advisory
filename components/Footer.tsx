@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { env } from "@/lib/env";
 
 const linkClass =
-  "inline-flex min-h-11 items-center text-paper underline decoration-coral decoration-2 underline-offset-[3px]";
+  "inline-flex min-h-11 items-center text-paper underline decoration-coral decoration-2 underline-offset-[3px] [overflow-wrap:anywhere]";
 
 export function Footer() {
   return (
@@ -19,7 +19,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2">
+          <div className="grid gap-10 lg:grid-cols-2">
             <nav aria-label={site.brand.footerNavLabel}>
               <ul role="list" className="space-y-1">
                 {site.footerNav.map((item) => (
