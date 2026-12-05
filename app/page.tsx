@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { CaseExplorer } from "@/components/CaseExplorer";
 import { Figure } from "@/components/Figure";
 import { Hero } from "@/components/Hero";
 import { HoursEstimator } from "@/components/HoursEstimator";
@@ -34,11 +33,6 @@ export default function HomePage() {
       {/* What we do */}
       <Section labelledBy="services-title" divider>
         <ServiceTabs />
-      </Section>
-
-      {/* Before and after, on an enclosed sheet */}
-      <Section labelledBy="cases-title" divider>
-        <CaseExplorer />
       </Section>
 
       {/* A plate between the proof and the form */}

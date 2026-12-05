@@ -23,7 +23,7 @@ export function CaseExplorer() {
   return (
     <div className="grid gap-10 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-20">
       <div className="md:sticky md:top-28 md:self-start">
-        <h2 id="cases-title" className="text-h2">
+        <h2 id="explorer-title" className="text-h2">
           {explorer.title}
         </h2>
         <p className="mt-5 text-slate">{explorer.intro}</p>
