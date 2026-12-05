@@ -14,5 +14,7 @@ alwaysApply: true
 - Respect prefers-reduced-motion. No animation longer than 300 ms.
 - No cookies, no cookie banner, no third-party trackers. Analytics is Cloudflare Web Analytics only.
 - Do not add a dependency that is not listed in SPEC.md Section 3 without asking.
-- Use the design tokens in SPEC.md Section 5. Do not introduce new colors or fonts.
+- Brand colors are fixed: ink #0F1B2D, paper #F7F5F0, coral #D9644A, slate #4A5A6E, mist #E4E8EE, white #FFFFFF. Do not introduce new brand colors. Typography (except the logo) may change only as part of an owner-approved redesign direction.
+- The logo is protected: use public/brand/ files exactly as they are. Never recolor, redraw, crop, stretch, restyle, or animate it, and never change its proportions. Never edit brand-source/.
+- Content, case studies (anonymized), and functionality stay unchanged unless the owner asks. See PRODUCT.md and CLAUDE.md.
 - Keep components small and named for what they show (Hero, LevelsDiagram, TalkRequestForm).

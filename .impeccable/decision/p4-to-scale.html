@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 4 · To Scale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0f1b2d; --paper:#f7f5f0; --coral:#d9644a; --slate:#4a5a6e; --mist:#e4e8ee; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; overflow: hidden; background: var(--ink); color: var(--paper); font-family: "Jost", system-ui, sans-serif; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 30px 64px; }
+  header img { height: 46px; width: auto; display: block; }
+  nav { display: flex; gap: 34px; align-items: center; font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+  nav a { color: var(--paper); text-decoration: none; opacity: .85; }
+  nav a.call { opacity: 1; border-bottom: 2px solid var(--coral); padding-bottom: 4px; }
+
+  .top { display: grid; grid-template-columns: 1fr 380px; gap: 64px; align-items: end; padding: 40px 64px 0; }
+  h1 { font-family: "Bodoni Moda", serif; font-optical-sizing: auto; font-weight: 500; font-size: 92px; line-height: .98; letter-spacing: -.02em; }
+  .lede { font-size: 18px; line-height: 1.55; color: rgba(247,245,240,.78); }
+  .actions { margin-top: 22px; display: flex; gap: 20px; align-items: center; }
+  .btn { height: 50px; padding: 0 24px; display: inline-flex; align-items: center; background: var(--paper); color: var(--ink); font-weight: 600; font-size: 15px; letter-spacing: .03em; text-decoration: none; }
+  .link { color: var(--paper); font-weight: 500; font-size: 15px; letter-spacing: .03em; text-underline-offset: 6px; text-decoration-color: var(--coral); }
+
+  /* The chart: every bar is drawn at the true length of its time. */
+  .chart { position: absolute; left: 64px; right: 64px; bottom: 56px; }
+  .scale { display: grid; grid-template-columns: repeat(8, 1fr); font-size: 12px; letter-spacing: .1em; color: rgba(247,245,240,.5); border-bottom: 1px solid rgba(247,245,240,.25); padding-bottom: 8px; }
+  .scale span { border-left: 1px solid rgba(247,245,240,.25); padding-left: 6px; }
+  .row { display: grid; grid-template-columns: 240px 1fr; align-items: center; gap: 24px; margin-top: 26px; }
+  .row .name { font-size: 17px; font-weight: 500; }
+  .row .name small { display: block; font-size: 13px; color: rgba(247,245,240,.55); margin-top: 3px; letter-spacing: .02em; }
+  .track { position: relative; height: 30px; }
+  .was { position: absolute; left: 0; top: 0; height: 30px; background: var(--slate); }
+  .was.range { background: linear-gradient(90deg, var(--slate) 0 var(--lo), rgba(74,90,110,.45) var(--lo) 100%); }
+  .now { position: absolute; left: 0; top: 0; height: 30px; background: var(--coral); }
+  .val { position: absolute; top: 50%; transform: translateY(-50%); font-family: "Bodoni Moda", serif; font-size: 22px; white-space: nowrap; }
+  .val.coral { color: var(--coral); }
+  .grid-under { display: grid; grid-template-columns: 240px 1fr; gap: 24px; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../../public/brand/logo-reverse.png" alt="Proleptic Advisory">
+    <nav aria-label="Main"><a href="#">Solutions</a><a href="#">Training</a><a href="#">Support</a><a href="#">Case studies</a><a href="#">About</a><a class="call" href="#">Book a call</a></nav>
+  </header>
+  <section class="top">
+    <h1>AI that shows up in the numbers.</h1>
+    <div>
+      <p class="lede">We build AI agents on the platforms you already own, train your people to run them, and report the hours they give back.</p>
+      <div class="actions"><a class="btn" href="#">See the case studies</a><a class="link" href="#">Take the AI scorecard</a></div>
+    </div>
+  </section>
+  <!-- Track width = 8 hours. 3–8 h spans 37.5%–100%; 15 min = 3.1%; 45–90 min = 9.4%–18.8%; 4 min = 0.8%. -->
+  <section class="chart" aria-label="Time per task, drawn to scale over eight hours">
+    <div class="grid-under"><span></span><div class="scale"><span>0 h</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7 · 8 h</span></div></div>
+    <div class="row">
+      <p class="name">Tax filing translation<small>per document</small></p>
+      <div class="track"><span class="was range" style="width:100%; --lo:37.5%"></span><span class="val" style="left:calc(100% - 92px); color: var(--paper)">3–8 h</span></div>
+    </div>
+    <div class="row">
+      <p class="name">After the agent<small>same document</small></p>
+      <div class="track"><span class="now" style="width:3.1%"></span><span class="val coral" style="left:calc(3.1% + 14px)">15 min</span></div>
+    </div>
+    <div class="row">
+      <p class="name">NDA first pass<small>per NDA · before → after, pilot</small></p>
+      <div class="track"><span class="was range" style="width:18.8%; --lo:50%"></span><span class="now" style="width:.8%; top:0; opacity:.95"></span><span class="val" style="left:calc(18.8% + 14px)">45–90 min <span class="coral" style="color:var(--coral)">→ 4 min</span></span></div>
+    </div>
+  </section>
+</body>
+</html>

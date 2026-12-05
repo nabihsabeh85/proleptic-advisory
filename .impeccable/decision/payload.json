@@ -1,0 +1,47 @@
+{
+  "title": "Choose the visual direction for Proleptic Advisory",
+  "question": "Three directions for the redesign. Content, case studies, logo, and functionality stay as they are; only the visual world changes. The roll ran degraded (no outside challengers), so this hand is the assigned direction, my own top pick, and the category standard.",
+  "options": [
+    {
+      "id": "case-file",
+      "kind": "assigned",
+      "label": "The Case File",
+      "kicker": "THE ROLL",
+      "lineage": "The back office's own filing system: manila folders, index tabs, time sheets, rubber stamps",
+      "thesis": "The site is a client file: services are folder tabs, results are stamped onto a time sheet.",
+      "palette": ["#d6b25e", "#24493b", "#c8432b", "#1b1a16", "#f6f2e6"],
+      "materials": ["manila folder stock", "pressboard green", "rubber-stamp red ink", "ruled time-sheet paper"],
+      "viewport": "One manila folder fills the screen; the nav is its tab row with Book a call as a red index tab; a condensed headline sits on the folder; a clipped time sheet shows the four results stamped in red.",
+      "risk": "Office nostalgia turns into a costume if the textures get heavy; it needs crisp type and restraint to stay credible.",
+      "raised": [],
+      "html": ".impeccable/decision/a-case-file.html"
+    },
+    {
+      "id": "monthly-report",
+      "kind": "pick",
+      "label": "The Monthly Report",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "The board pack a CEO reads every month: statements, variance columns, footnotes",
+      "thesis": "The hero is a statement of hours, before and after, set like a financial report.",
+      "palette": ["#ffffff", "#121417", "#b3261e", "#eef1ef", "#4b5058"],
+      "materials": ["white report paper", "heavy rules", "tabular figures", "accountant's red for change"],
+      "viewport": "Heavy headline left; on the right a real table, Task / Before / After / Change, with banded rows and footnoted pilot figures.",
+      "risk": "The most familiar of the three and the closest to today's ruled, editorial look; it wins on clarity, not on surprise.",
+      "html": ".impeccable/decision/b-monthly-report.html"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "Navy-and-blue consulting site, played straight and executed well (UI/UX Pro Max's trust-and-authority baseline).",
+    "palette": ["#0f172a", "#0369a1", "#f8fafc", "#334155"],
+    "materials": ["clean grid", "rounded photo", "navy stats band", "Garamond headings over Lato"],
+    "viewport": "Headline and two buttons left, a document photo right, a navy band of four results below.",
+    "risk": "Indistinguishable from most consultancies by design.",
+    "html": ".impeccable/decision/c-standard.html"
+  },
+  "steer": true
+}

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { Section } from "@/components/Section";
 import { site } from "@/content/site";
@@ -62,14 +61,10 @@ export default function ContactPage() {
                 <a
                   href={card.href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex h-full min-h-[160px] flex-col rounded-card border border-mist bg-white p-6 hover:border-ink"
+                  className="group rule-soft flex h-full min-h-[160px] flex-col border-t py-6 pr-6 hover:border-ink"
                 >
                   <span className="flex items-start justify-between gap-4">
                     <span className="text-h3">{card.title}</span>
-                    <ArrowUpRight
-                      className="mt-1 size-5 shrink-0 text-ink"
-                      aria-hidden="true"
-                    />
                   </span>
                   {card.detail ? (
                     <span className="mt-2 break-all text-ink">{card.detail}</span>

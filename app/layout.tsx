@@ -1,22 +1,31 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Albert_Sans, Libre_Caslon_Display, Libre_Caslon_Text } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/content/site";
 import { env } from "@/lib/env";
 
-const newsreader = Newsreader({
+const display = Libre_Caslon_Display({
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["400"],
   display: "swap",
-  variable: "--font-newsreader",
+  variable: "--font-display",
 });
 
-const inter = Inter({
+const text = Libre_Caslon_Text({
   subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-text",
+});
+
+const sans = Albert_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-sans-ui",
 });
 
 export const metadata: Metadata = {
@@ -31,7 +40,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${inter.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${sans.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main-content"

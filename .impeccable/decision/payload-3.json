@@ -1,0 +1,73 @@
+{
+  "title": "Five concepts for Proleptic Advisory",
+  "question": "Fresh start. Logo, brand colors, content, case studies, and functionality are fixed; each concept changes layout, typography, components, imagery, and motion. Open any card's preview to see it at full size. The roll ran degraded (no outside challengers).",
+  "options": [
+    {
+      "id": "plates",
+      "kind": "assigned",
+      "label": "Plates",
+      "kicker": "THE ROLL",
+      "lineage": "Art-directed photographic plates, as in a private bank's or architecture firm's annual review",
+      "thesis": "Photography leads: full-bleed ink duotone plates, quiet large type, captions like a printed review.",
+      "palette": ["#0f1b2d", "#f7f5f0", "#d9644a", "#4a5a6e"],
+      "materials": ["ink-and-paper duotone photography", "light large grotesk (Schibsted Grotesk)", "caption bars", "one coral marker per plate"],
+      "viewport": "A full-bleed duotone photo of documents on a table; the headline lower-left in large light type; a caption bar along the bottom carries the four results and the two actions.",
+      "risk": "Depends on photography quality; with stock images it can feel like a template unless every plate is cropped and toned with care.",
+      "raised": [],
+      "html": ".impeccable/decision/p1-plates.html"
+    },
+    {
+      "id": "working-session",
+      "kind": "pick",
+      "label": "Working Session",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Premium product sites that show the software working instead of describing it",
+      "thesis": "Prove, don't claim: the hero is an agent reviewing a synthetic NDA in real time, with a clock running to 4 minutes.",
+      "palette": ["#f7f5f0", "#ffffff", "#0f1b2d", "#d9644a", "#e4e8ee"],
+      "materials": ["white document sheet", "coral tracked-change marks", "ink control panel", "Host Grotesk with Sometype Mono for the clock"],
+      "viewport": "Headline top-left; below it a wide working surface: a document on the left with clauses flagged in coral, a running review log and clock on the right, labeled as a synthetic sample.",
+      "risk": "The most familiar pattern among premium tech sites; it needs real craft in the demo or it reads as a mockup.",
+      "html": ".impeccable/decision/p2-working-session.html"
+    },
+    {
+      "id": "seam",
+      "kind": "grounded",
+      "label": "The Seam",
+      "lineage": "Before-and-after photography and surgical comparison sliders",
+      "thesis": "One draggable seam splits every case into before and after; the visitor drags it to see the work disappear.",
+      "palette": ["#f7f5f0", "#0f1b2d", "#d9644a", "#4a5a6e"],
+      "materials": ["paper half for the manual past", "ink half for the result", "a coral seam handle", "Familjen Grotesk"],
+      "viewport": "Full-width split: left, the manual task on paper with its hours; right, the agent's result on ink; a coral seam with a handle sits between them and case tabs run along the top.",
+      "risk": "One strong gimmick; secondary pages need their own idea or the seam gets repeated until it tires.",
+      "html": ".impeccable/decision/p3-seam.html"
+    },
+    {
+      "id": "to-scale",
+      "kind": "grounded",
+      "label": "To Scale",
+      "lineage": "Information design that draws quantities at their true size",
+      "thesis": "Time drawn as length: each task is a bar the width of its old duration, with the new time a coral sliver at true scale.",
+      "palette": ["#0f1b2d", "#f7f5f0", "#d9644a", "#4a5a6e", "#e4e8ee"],
+      "materials": ["ink ground", "true-scale time bars", "Bodoni Moda headlines over Jost", "hairline scale marks"],
+      "viewport": "Ink ground; a high-contrast serif headline top-left; across the full width, three long slate bars measured in hours, each ending in a tiny coral sliver for the new time.",
+      "risk": "A serif headline sits close to the logo's voice; it must stay crisp and large or it blurs into the old look.",
+      "html": ".impeccable/decision/p4-to-scale.html"
+    },
+    {
+      "id": "six-weeks",
+      "kind": "grounded",
+      "label": "Six Weeks",
+      "lineage": "Project plan boards and Gantt charts that a CEO signs off",
+      "thesis": "The engagement itself is the page: a six-week plan board where scrolling moves a coral 'today' line through the work.",
+      "palette": ["#f7f5f0", "#0f1b2d", "#d9644a", "#e4e8ee", "#4a5a6e"],
+      "materials": ["week columns", "ink plan bars", "coral today line", "Epilogue"],
+      "viewport": "Full-width plan board: week columns 0 to 6 across the screen, the headline in the week-0 column, four ink bars for Discover, Build, Train, Hand over, and a coral line marking where you are.",
+      "risk": "Process-first; it sells method more than results unless the case studies get equal weight further down.",
+      "html": ".impeccable/decision/p5-six-weeks.html"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "steer": true
+}

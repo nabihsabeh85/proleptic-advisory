@@ -1,26 +1,22 @@
 import { DotList } from "@/components/DotList";
 import { site, type CaseStudy } from "@/content/site";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /**
  * One case study, set like a report spread: a sticky left column carries the
  * number, the headline figure and the facts; the right column runs the
  * narrative in three ruled blocks.
  */
-export function CaseStudyDetail({ study, index }: { study: CaseStudy; index: number }) {
+export function CaseStudyDetail({ study }: { study: CaseStudy; index?: number }) {
   const copy = site.caseStudyUi;
   const titleId = `${study.slug}-title`;
   return (
     <article
       id={study.slug}
       aria-labelledby={titleId}
-      className="rule grid scroll-mt-28 gap-10 pt-8 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-20 md:pt-10"
+      className="rule grid scroll-mt-32 gap-10 pt-8 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-20 md:pt-10"
     >
       <header className="md:sticky md:top-28 md:self-start">
-        <p className="index-number uppercase">
-          {pad(index + 1)} · {study.function}
-        </p>
+        <p className="index-number uppercase">{study.function}</p>
         <p className="numeral mt-6 text-[72px] md:text-[96px]">{study.metric}</p>
         <p className="mt-3 max-w-[26ch] text-ink">{study.metricLabel}</p>
         <dl className="text-small mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">

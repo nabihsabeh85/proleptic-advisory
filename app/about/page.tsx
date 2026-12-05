@@ -25,8 +25,7 @@ export default function AboutPage() {
         labelledBy="about-title"
         className="pt-14 pb-16 md:pt-24 md:pb-24"
       >
-        <p className="index-number uppercase">{intro.eyebrow}</p>
-        <h1 id="about-title" className="text-display mt-7 max-w-[16ch]">
+        <h1 id="about-title" className="text-display max-w-[16ch]">
           {intro.title}
         </h1>
         <p className="text-body-lg mt-10 max-w-[60ch] md:ml-[calc(100%/12*5)]">
@@ -60,15 +59,13 @@ export default function AboutPage() {
         <p className="text-body-lg max-w-[56ch]">{theName.body}</p>
       </SplitSection>
 
-      <Section tone="ink" divider={false}>
+      <Section divider>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <Button href={env.bookingReview} variant="onDark">
-            {cta.book}
-          </Button>
+          <Button href={env.bookingReview}>{cta.book}</Button>
           <Button
             href={cta.scorecard.href}
             variant="secondary"
-            className="border-paper text-paper hover:bg-slate"
+            className="border-paper text-ink hover:bg-slate"
           >
             {cta.scorecard.label}
           </Button>

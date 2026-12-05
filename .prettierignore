@@ -4,3 +4,7 @@ node_modules
 package-lock.json
 SPEC.md
 brand-source
+
+# Impeccable working material
+.impeccable/
+public/images/*.json

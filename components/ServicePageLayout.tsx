@@ -18,8 +18,7 @@ export function ServicePageLayout({ page }: { page: ServicePage }) {
       >
         <div className="grid gap-12 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-20">
           <div>
-            <p className="index-number uppercase">{hero.eyebrow}</p>
-            <h1 id="service-title" className="text-display mt-7 max-w-[18ch]">
+            <h1 id="service-title" className="text-display max-w-[18ch]">
               {hero.title}
             </h1>
             <p className="text-body-lg mt-8 max-w-[52ch]">{hero.body}</p>
@@ -53,12 +52,11 @@ export function ServicePageLayout({ page }: { page: ServicePage }) {
       {proof ? (
         <SplitSection
           id="proof"
-          eyebrow={proof.eyebrow}
+
           title={proof.title}
-          tone="ink"
-          divider={false}
+          divider
         >
-          <CaseIndex slugs={proof.slugs} tone="dark" />
+          <CaseIndex slugs={proof.slugs} />
         </SplitSection>
       ) : null}
 

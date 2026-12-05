@@ -8,8 +8,8 @@ type CaseIndexProps = {
 };
 
 /**
- * A table of contents for case studies: metric, function, title, link. Each
- * row is a hairline-ruled line, not a card.
+ * A contents list of case studies: title, function and platform, the figure
+ * set right like a page number.
  */
 export function CaseIndex({ slugs, tone = "light", className = "" }: CaseIndexProps) {
   const studies: CaseStudy[] = slugs
@@ -20,39 +20,38 @@ export function CaseIndex({ slugs, tone = "light", className = "" }: CaseIndexPr
   if (studies.length === 0) return null;
 
   const dark = tone === "dark";
-  const rule = dark ? "border-slate" : "border-ink";
+  const rule = dark ? "border-slate" : "border-mist";
   const ink = dark ? "text-paper" : "text-ink";
   const muted = dark ? "text-mist" : "text-slate";
-  const copy = site.caseStudyUi;
 
   return (
-    <ol role="list" className={className}>
+    <ol
+      role="list"
+      className={`border-t ${dark ? "border-slate" : "border-ink"} ${className}`}
+    >
       {studies.map((study) => (
-        <li key={study.slug} className={`border-t ${rule}`}>
+        <li key={study.slug} className={`border-b ${rule}`}>
           <Link
             href={`/case-studies#${study.slug}`}
-            className="group grid gap-x-8 gap-y-3 py-6 md:grid-cols-[160px_1fr_auto] md:items-baseline md:py-7"
+            className="group grid gap-x-8 gap-y-2 py-6 no-underline md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline"
           >
-            <span className="flex items-baseline gap-3 md:block">
-              <span className={`numeral text-[32px] md:text-[36px] ${ink}`}>
-                {study.metric}
-              </span>
-            </span>
             <span className="min-w-0">
-              <span className={`index-number block uppercase ${dark ? "text-mist" : ""}`}>
-                {study.function} · {study.platform}
-              </span>
               <span
-                className={`mt-2 block font-serif text-[22px] leading-[1.25] font-medium md:text-[26px] ${ink} group-hover:underline group-hover:decoration-coral group-hover:decoration-2 group-hover:underline-offset-[5px]`}
+                className={`text-h3 block ${ink} group-hover:underline group-hover:decoration-coral group-hover:decoration-1 group-hover:underline-offset-[5px]`}
               >
                 {study.title}
               </span>
-              <span className={`mt-2 block max-w-[60ch] text-[16px] ${muted}`}>
-                {study.metricLabel}
+              <span className={`text-small mt-1.5 block ${muted}`}>
+                {study.function} · {study.platform}
               </span>
             </span>
-            <span className={`hidden font-semibold md:block ${ink}`} aria-hidden="true">
-              {copy.readMore} →
+            <span className="md:text-right">
+              <span className={`numeral block text-[28px] md:text-[32px] ${ink}`}>
+                {study.metric}
+              </span>
+              <span className={`text-small mt-1 block max-w-[22ch] ${muted} md:ml-auto`}>
+                {study.metricLabel}
+              </span>
             </span>
           </Link>
         </li>

@@ -6,8 +6,8 @@ import { site } from "@/content/site";
 import { useTabs } from "@/lib/useTabs";
 
 /**
- * Three services as tabs. The index numbers on the left echo the editorial
- * system; the panel swaps with a short fade.
+ * Three services as a contents list on the left; the chosen one reads on the
+ * right. Typographic tabs, no chrome.
  */
 export function ServiceTabs() {
   const { services } = site.home;
@@ -15,10 +15,9 @@ export function ServiceTabs() {
   const item = services.items[active];
 
   return (
-    <div className="grid gap-10 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-16">
+    <div className="grid gap-10 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-20">
       <div>
-        <p className="index-number uppercase">{services.eyebrow}</p>
-        <h2 id="services-title" className="text-h2 mt-4">
+        <h2 id="services-title" className="text-h2">
           {services.title}
         </h2>
         <div
@@ -33,25 +32,23 @@ export function ServiceTabs() {
               <Fragment key={service.id}>
                 <button
                   {...tabProps(index)}
-                  className={`group flex shrink-0 cursor-pointer items-baseline gap-4 border-ink py-3 text-left transition-colors duration-200 motion-reduce:transition-none max-md:justify-center max-md:rounded-control max-md:border max-md:px-1 max-md:text-center md:border-t md:py-5 ${
-                    selected ? "max-md:bg-ink max-md:text-paper" : "max-md:bg-transparent"
+                  className={`group cursor-pointer text-left transition-colors duration-150 motion-reduce:transition-none max-md:min-h-11 max-md:border max-md:border-ink max-md:px-2 max-md:text-center md:border-t md:border-mist md:py-5 ${
+                    selected
+                      ? "max-md:bg-ink max-md:text-white"
+                      : "max-md:bg-transparent max-md:text-ink"
                   }`}
                 >
                   <span
-                    aria-hidden="true"
-                    className={`index-number hidden md:inline ${selected ? "text-coral" : ""}`}
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className={`text-[15px] leading-tight font-semibold md:font-serif md:text-[26px] md:font-medium ${
-                      selected
-                        ? "md:text-ink"
-                        : "max-md:text-ink md:text-slate md:group-hover:text-ink"
+                    className={`block font-sans text-[14px] font-semibold md:font-[family-name:var(--font-display)] md:text-[26px] md:leading-tight md:font-normal ${
+                      selected ? "md:text-ink" : "md:text-slate md:group-hover:text-ink"
                     }`}
                   >
                     {service.label}
                   </span>
+                  <span
+                    aria-hidden="true"
+                    className={`mt-2 hidden h-px w-10 bg-coral transition-opacity duration-150 md:block ${selected ? "opacity-100" : "opacity-0"}`}
+                  />
                 </button>
               </Fragment>
             );
@@ -62,25 +59,21 @@ export function ServiceTabs() {
       <div
         key={item.id}
         {...panelProps}
-        className="animate-panel rule self-start pt-8 focus-visible:outline-offset-8 md:mt-[88px]"
+        className="animate-panel rule self-start pt-8 focus-visible:outline-offset-8 md:mt-[76px]"
       >
-        <p className="font-serif text-[26px] leading-[1.3] font-medium text-ink md:text-[32px]">
-          {item.summary}
-        </p>
-        <ul role="list" className="mt-8 grid gap-x-10 sm:grid-cols-2">
+        <p className="text-h3 max-w-[32ch]">{item.summary}</p>
+        <ul role="list" className="mt-8 grid gap-x-12 sm:grid-cols-2">
           {item.points.map((point) => (
-            <li key={point} className="rule-soft flex items-baseline gap-3 py-4 text-ink">
-              <span className="dot size-1.5 translate-y-[-2px]" aria-hidden="true" />
+            <li key={point} className="rule-soft py-4 text-ink">
               {point}
             </li>
           ))}
         </ul>
         <Link
           href={item.link.href}
-          className="link mt-8 inline-flex min-h-11 items-center gap-2 font-semibold"
+          className="index-number mt-8 inline-flex min-h-11 items-center border-b border-coral pb-px text-ink no-underline"
         >
           {item.link.label}
-          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </div>

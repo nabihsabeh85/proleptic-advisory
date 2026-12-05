@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B · The Monthly Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #121417;
+    --sub: #4b5058;
+    --red: #b3261e;        /* accountant's red, for the change column only */
+    --band: #eef1ef;       /* alternate-row tint of a printed statement */
+    --rule: #121417;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: var(--paper); color: var(--ink);
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 88px; padding: 0 64px; border-bottom: 3px solid var(--ink);
+  }
+  header img { height: 46px; display: block; }
+  nav { display: flex; gap: 34px; align-items: center; font-size: 16px; font-weight: 550; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a.call { border: 2px solid var(--ink); padding: 10px 18px; font-weight: 700; }
+
+  main { display: grid; grid-template-columns: 470px 1fr; gap: 72px; padding: 64px 64px 0; }
+
+  h1 { font-weight: 850; font-size: 76px; line-height: .98; letter-spacing: -.035em; }
+  .lede { margin-top: 26px; font-size: 20px; line-height: 1.5; color: var(--sub); max-width: 36ch; }
+  .actions { margin-top: 36px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .btn { display: inline-flex; align-items: center; height: 56px; padding: 0 28px; background: var(--ink); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+  .link { font-weight: 650; font-size: 17px; color: var(--ink); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+  /* The hero is the statement itself: a statement of hours, before and after. */
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-weight: 800; font-size: 22px; letter-spacing: -.01em; padding-bottom: 14px; }
+  caption span { font-weight: 450; color: var(--sub); font-size: 16px; margin-left: 10px; }
+  thead th {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    text-align: right; padding: 12px 16px; border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule);
+  }
+  thead th:first-child { text-align: left; padding-left: 0; }
+  tbody td { padding: 22px 14px; text-align: right; font-size: 26px; white-space: nowrap; font-weight: 600; border-bottom: 1px solid #c9cdd2; }
+  tbody tr:nth-child(even) td { background: var(--band); }
+  tbody td:first-child { text-align: left; padding-left: 0; font-size: 18px; font-weight: 600; white-space: normal; }
+  tbody td:first-child small { display: block; font-size: 14px; font-weight: 450; color: var(--sub); margin-top: 4px; }
+  td.before { color: var(--sub); font-weight: 450; }
+  td.after { font-weight: 800; }
+  td.change { color: var(--red); font-weight: 750; }
+  tfoot td { padding-top: 14px; font-size: 14px; color: var(--sub); line-height: 1.5; }
+  sup { font-size: .55em; color: var(--sub); font-weight: 600; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../../public/brand/logo-primary.png" alt="Proleptic Advisory">
+    <nav aria-label="Main">
+      <a href="#">Solutions</a><a href="#">Training</a><a href="#">Support</a><a href="#">Case studies</a><a href="#">About</a>
+      <a class="call" href="#">Book a call</a>
+    </nav>
+  </header>
+
+  <main>
+    <div>
+      <h1>AI that shows up in the numbers.</h1>
+      <p class="lede">We build AI agents on the platforms you already own, train your people to run them, and report the hours they give back.</p>
+      <div class="actions">
+        <a class="btn" href="#">See the case studies</a>
+        <a class="link" href="#">Take the 3-minute AI scorecard</a>
+      </div>
+    </div>
+
+    <table>
+      <caption>Hours, before and after <span>Client baselines and pilot records</span></caption>
+      <thead><tr><th>Task</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>Tax filing translation<small>Per document · Microsoft Copilot Studio</small></td><td class="before">3–8 h</td><td class="after">15 min</td><td class="change">−92 to −97%</td></tr>
+        <tr><td>Investor questionnaires<small>First pass · hours returned per year</small></td><td class="before">4–8 h/wk</td><td class="after">~90% right</td><td class="change">200–400 h</td></tr>
+        <tr><td>NDA first pass<sup>P</sup><small>Per NDA · Claude</small></td><td class="before">45–90 min</td><td class="after">4 min</td><td class="change">−91 to −96%</td></tr>
+        <tr><td>Agent delivery program<small>Five business units</small></td><td class="before">0 agents</td><td class="after">10 agents</td><td class="change">5 months</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4"><sup>P</sup> Pilot figure. All figures come from client baselines, sign-offs, and pilot records.</td></tr></tfoot>
+    </table>
+  </main>
+</body>
+</html>

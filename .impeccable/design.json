@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "title": "Design System: Proleptic Advisory",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#0F1B2D",
+        "protected": true,
+        "tonalRamp": ["#070d17", "#0F1B2D", "#243247", "#3d4b61", "#5c6a80", "#8591a4", "#b3bccb", "#e2e6ee"]
+      },
+      "coral": {
+        "role": "primary",
+        "displayName": "Coral",
+        "canonical": "#D9644A",
+        "protected": true,
+        "tonalRamp": ["#4a1d12", "#7a3122", "#a84632", "#D9644A", "#e4866f", "#eda797", "#f5c9bf", "#fbe9e4"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "protected": true,
+        "tonalRamp": ["#262626", "#4d4d4d", "#737373", "#999999", "#bfbfbf", "#e6e6e6", "#f5f5f5", "#FFFFFF"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#F7F5F0",
+        "protected": true,
+        "tonalRamp": ["#2a2822", "#4f4b40", "#776f5f", "#a1998a", "#c8c1b3", "#e3ded4", "#F7F5F0", "#fdfcfa"]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#4A5A6E",
+        "protected": true,
+        "tonalRamp": ["#161c24", "#2a3542", "#3a4757", "#4A5A6E", "#6b7a8d", "#909cab", "#b8c0ca", "#e4e8ee"]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#E4E8EE",
+        "protected": true,
+        "tonalRamp": ["#242a33", "#434c59", "#667081", "#8b95a5", "#b1b9c5", "#cfd5dd", "#E4E8EE", "#f4f6f9"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page title in the letter column. 42px under 768px." },
+      "headline": { "displayName": "Headline", "purpose": "Section running heads in the left margin column. 32px under 768px." },
+      "title": { "displayName": "Title", "purpose": "Entry titles in ruled lists, case titles on sheets, mobile nav. 24px under 768px." },
+      "running-head": { "displayName": "Running head", "purpose": "Sub-headings inside an enclosed document." },
+      "numeral": { "displayName": "Numeral", "purpose": "Every figure: 22, 28–32, 52, 72–96px as the context sets it. Lining tabular, never bold." },
+      "body-lg": { "displayName": "Body large", "purpose": "Lede under a page title; case summary. 20px under 768px." },
+      "body": { "displayName": "Body", "purpose": "All running text. 18px under 768px; 62ch measure." },
+      "small": { "displayName": "Small", "purpose": "Captions, notes, metadata, copyright; slate by default." },
+      "label": { "displayName": "Label", "purpose": "Small-caps running heads: nav, folios, column and row labels inside documents, table heads, marked links, figure captions. Never a kicker above a title." },
+      "button": { "displayName": "Button", "purpose": "All three button variants." }
+    },
+    "fonts": [
+      { "name": "Libre Caslon Display", "weights": [400], "cssVar": "--font-display", "loader": "next/font/google, display: swap" },
+      { "name": "Libre Caslon Text", "weights": [400, 700], "styles": ["normal", "italic"], "cssVar": "--font-text", "loader": "next/font/google, display: swap" },
+      { "name": "Albert Sans", "weights": [400, 500, 600], "cssVar": "--font-sans-ui", "loader": "next/font/google, display: swap" }
+    ],
+    "shadows": [
+      { "name": "sheet", "value": "0 1px 0 rgba(15, 27, 45, 0.06), 0 24px 48px -28px rgba(15, 27, 45, 0.35)", "purpose": "The paper document resting on the page. Only with .sheet." },
+      { "name": "plate", "value": "0 0 0 1px #E4E8EE, 0 24px 48px -28px rgba(15, 27, 45, 0.3)", "purpose": "White photographic mat with a mist keyline. Only with .sheet-white." }
+    ],
+    "motion": [
+      { "name": "settle", "value": "240ms cubic-bezier(0.2, 0.7, 0.1, 1) both; from opacity 0 translateY(8px)", "purpose": "An enclosed document entering the page. The one signature motion." },
+      { "name": "panel-in", "value": "200ms ease-out both; from opacity 0", "purpose": "A tab panel changing content." },
+      { "name": "button-state", "value": "background-color 160ms ease, color 160ms ease, border-color 160ms ease", "purpose": "Button hover." },
+      { "name": "progress-width", "value": "width 200ms", "purpose": "The scorecard progress rule growing between questions." },
+      { "name": "menu-panel", "value": "opacity, visibility 200ms ease-out", "purpose": "Mobile nav panel." },
+      { "name": "reduced-motion", "value": "animation: none; transition: none", "purpose": "All of the above are removed under prefers-reduced-motion: reduce; smooth scroll becomes auto. The stylesheet's bar-in keyframes are defined but no shipped element uses them." }
+    ],
+    "unusedInStylesheet": ["btn-on-dark", "animate-bar", ".dot", ".link"],
+    "focus": { "value": "outline: 2px solid #D9644A; outline-offset: 3px", "purpose": "Global focus-visible on links, buttons, inputs, summaries, tabindex elements. Fields instead thicken their baseline to 2px coral." },
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ],
+    "layout": {
+      "containerWidth": "1180px",
+      "containerPadding": { "base": "24px", "md": "48px" },
+      "sectionPadding": { "base": "80px", "md": "112px" },
+      "marginColumn": { "default": "340px", "wide": "260px", "scorecard": "260px", "caseStudy": "320px", "ledger": "240px to 260px, row-span 2, full width on phone" },
+      "columnGap": { "base": "40px", "md": "80px", "lg": "112px" },
+      "stickyTop": { "marginColumn": "112px", "ledger": "96px" },
+      "scrollPaddingTop": "96px"
+    },
+    "protected": {
+      "logo": {
+        "files": ["public/brand/logo-primary.png", "public/brand/logo-reverse.png", "public/brand/logo-black.png", "public/brand/logo-square.png", "public/brand/monogram.png", "public/brand/favicon-16.png", "public/brand/favicon-32.png", "public/brand/favicon-512.png"],
+        "rule": "Use exactly as supplied. logo-primary on light grounds, logo-reverse on dark. Never recolor, redraw, crop, stretch, re-letter, restyle, animate, or change proportions, including the coral dot. Scale uniformly only. brand-source/ is never edited."
+      },
+      "colors": {
+        "tokens": ["ink", "paper", "coral", "slate", "mist", "white"],
+        "rule": "Fixed by the owner (2026-12-05). Redistribute freely; never replace, and add no new brand hue. Tints and shades derived from these six are allowed for states and depth."
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled element on a page: the page's main ask.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-primary\">See the case studies</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border: 1px solid var(--color-ink, #0F1B2D); border-radius: 0; font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; } .ds-btn-primary { background: var(--color-ink, #0F1B2D); color: var(--color-white, #fff); } .ds-btn-primary:hover { background: var(--color-slate, #4A5A6E); border-color: var(--color-slate, #4A5A6E); } .ds-btn:focus-visible { outline: 2px solid var(--color-coral, #D9644A); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-btn { transition: none; } }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ink outline, transparent; fills paper on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-secondary\">Send a message</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border: 1px solid var(--color-ink, #0F1B2D); border-radius: 0; font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; } .ds-btn-secondary { background: transparent; color: var(--color-ink, #0F1B2D); } .ds-btn-secondary:hover { background: var(--color-paper, #F7F5F0); } .ds-btn:focus-visible { outline: 2px solid var(--color-coral, #D9644A); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-btn { transition: none; } }"
+    },
+    {
+      "name": "Marked Link",
+      "kind": "custom",
+      "refersTo": "link-marked",
+      "description": "The letter's secondary action: a small-caps label with a 1px coral underline drawn as a border.",
+      "html": "<a href=\"#\" class=\"ds-link-marked\">Take the 3-minute AI scorecard</a>",
+      "css": ".ds-link-marked { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 1px; border-bottom: 1px solid var(--color-coral, #D9644A); color: var(--color-ink, #0F1B2D); font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-variant-numeric: tabular-nums; text-decoration: none; } .ds-link-marked:hover { border-bottom-width: 2px; padding-bottom: 0; } .ds-link-marked:focus-visible { outline: 2px solid var(--color-coral, #D9644A); outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "A baseline, not a box. Focus thickens the line to 2px coral.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-field\">Your email</label><input id=\"ds-field\" class=\"ds-field-input\" type=\"email\" placeholder=\"name@company.com\">",
+      "css": ".ds-field-label { display: block; margin-bottom: 4px; color: var(--color-ink, #0F1B2D); font-family: var(--font-text, 'Libre Caslon Text', Georgia, serif); font-size: 18px; line-height: 1.6; } .ds-field-input { display: block; width: 100%; min-height: 50px; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--color-ink, #0F1B2D); border-radius: 0; background: transparent; color: var(--color-ink, #0F1B2D); font-family: var(--font-text, 'Libre Caslon Text', Georgia, serif); font-size: 18px; line-height: 1.6; } .ds-field-input:focus-visible { outline: none; border-bottom-width: 2px; border-bottom-color: var(--color-coral, #D9644A); } .ds-field-input[aria-invalid=\"true\"] { border-bottom: 2px solid var(--color-coral, #D9644A); }"
+    },
+    {
+      "name": "Range",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "Printed-form slider: a 1px track, ink filled and mist empty, with a ringed white thumb.",
+      "html": "<div class=\"ds-slider\"><div class=\"ds-slider-row\"><label for=\"ds-range\">People doing this task</label><output class=\"ds-slider-value\">6</output></div><input id=\"ds-range\" class=\"ds-range\" type=\"range\" min=\"1\" max=\"50\" value=\"6\" style=\"--fill: 10%\"></div>",
+      "css": ".ds-slider { border-top: 1px solid var(--color-mist, #E4E8EE); padding-top: 20px; font-family: var(--font-text, 'Libre Caslon Text', Georgia, serif); font-size: 18px; color: var(--color-ink, #0F1B2D); } .ds-slider-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; } .ds-slider-value { font-family: var(--font-display, 'Libre Caslon Display', Georgia, serif); font-size: 22px; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; } .ds-range { appearance: none; -webkit-appearance: none; width: 100%; height: 24px; margin-top: 12px; background: transparent; cursor: pointer; } .ds-range::-webkit-slider-runnable-track { height: 1px; background: linear-gradient(to right, var(--color-ink, #0F1B2D) var(--fill, 50%), var(--color-mist, #E4E8EE) var(--fill, 50%)); } .ds-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -8.5px; border-radius: 9999px; background: var(--color-white, #fff); border: 1px solid var(--color-ink, #0F1B2D); } .ds-range::-moz-range-track { height: 1px; background: var(--color-mist, #E4E8EE); } .ds-range::-moz-range-progress { height: 1px; background: var(--color-ink, #0F1B2D); } .ds-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 9999px; background: var(--color-white, #fff); border: 1px solid var(--color-ink, #0F1B2D); } .ds-range:active::-webkit-slider-thumb { background: var(--color-coral, #D9644A); border-color: var(--color-coral, #D9644A); } .ds-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-coral, #D9644A); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Small-caps links on white; hover and current page take a coral underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\">Solutions</a><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Training</a><a href=\"#\" class=\"ds-nav-link\">Support</a><a href=\"#\" class=\"ds-nav-link\">Case studies</a><a href=\"#\" class=\"ds-nav-link ds-nav-book\">Book a call</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 36px; background: var(--color-white, #fff); } .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink, #0F1B2D); font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; } .ds-nav-link:hover, .ds-nav-link[aria-current=\"page\"] { text-decoration: underline; text-decoration-color: var(--color-coral, #D9644A); text-decoration-thickness: 1px; text-underline-offset: 6px; } .ds-nav-book { border-bottom: 1px solid var(--color-ink, #0F1B2D); padding-bottom: 1px; } .ds-nav-book:hover { text-decoration: none; border-bottom-color: var(--color-coral, #D9644A); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-coral, #D9644A); outline-offset: 3px; }"
+    },
+    {
+      "name": "Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "An enclosed document on paper: the only surface that uses paper and the only one that casts a shadow.",
+      "html": "<article class=\"ds-sheet\"><header class=\"ds-sheet-head\"><span class=\"ds-sheet-brand\">Proleptic</span><span class=\"ds-label\">Prepared from client baselines</span></header><h2 class=\"ds-sheet-title\">Statement of hours returned</h2><p class=\"ds-sheet-intro\">The figures below are the ones our clients' own teams measured.</p><div class=\"ds-sheet-row\"><span class=\"ds-sheet-task\"><span class=\"ds-label ds-folio\">01</span>Multilingual tax filings translated in 15 minutes</span><span class=\"ds-sheet-figure\"><span class=\"ds-numeral\">15 min</span><span class=\"ds-small\">per document, down from 3 to 8 hours</span></span></div></article>",
+      "css": ".ds-sheet { background: var(--color-paper, #F7F5F0); color: var(--color-ink, #0F1B2D); border-radius: 0; padding: 32px 24px; box-shadow: 0 1px 0 rgba(15,27,45,0.06), 0 24px 48px -28px rgba(15,27,45,0.35); font-family: var(--font-text, 'Libre Caslon Text', Georgia, serif); font-size: 18px; line-height: 1.6; animation: ds-settle 240ms cubic-bezier(0.2, 0.7, 0.1, 1) both; } @media (min-width: 768px) { .ds-sheet { padding: 48px 56px; } } @keyframes ds-settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } } @media (prefers-reduced-motion: reduce) { .ds-sheet { animation: none; } } .ds-sheet-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--color-ink, #0F1B2D); } .ds-sheet-brand { font-family: var(--font-display, 'Libre Caslon Display', Georgia, serif); font-size: 22px; } .ds-label { font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--color-slate, #4A5A6E); } .ds-sheet-title { margin: 40px 0 0; font-family: var(--font-display, 'Libre Caslon Display', Georgia, serif); font-weight: 400; font-size: 32px; line-height: 1.12; } .ds-sheet-intro { margin: 12px 0 0; max-width: 52ch; color: var(--color-slate, #4A5A6E); } .ds-sheet-row { display: flex; justify-content: space-between; gap: 24px; margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--color-ink, #0F1B2D); border-bottom: 1px solid var(--color-mist, #E4E8EE); } .ds-folio { margin-right: 12px; } .ds-sheet-figure { text-align: right; white-space: nowrap; } .ds-numeral { display: block; font-family: var(--font-display, 'Libre Caslon Display', Georgia, serif); font-size: 28px; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; } .ds-small { display: block; margin-top: 4px; max-width: 18ch; white-space: normal; margin-left: auto; font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 14px; line-height: 1.5; color: var(--color-slate, #4A5A6E); }"
+    },
+    {
+      "name": "Ruled List",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Paragraphs in a letter: a mist hairline above each entry, a Caslon title, a slate body, an optional marked link.",
+      "html": "<ul class=\"ds-rule-list\"><li class=\"ds-rule-item\"><h3 class=\"ds-rule-title\">Baseline first</h3><p class=\"ds-rule-body\">We measure today before we build anything.</p></li><li class=\"ds-rule-item\"><h3 class=\"ds-rule-title\">Report the value</h3><p class=\"ds-rule-body\">Hours saved per agent, in dollars, every month.</p><a href=\"#\" class=\"ds-rule-link\">About the firm</a></li></ul>",
+      "css": ".ds-rule-list { list-style: none; margin: 0; padding: 0; } .ds-rule-item { border-top: 1px solid var(--color-mist, #E4E8EE); padding: 28px 0; } .ds-rule-title { margin: 0; font-family: var(--font-display, 'Libre Caslon Display', Georgia, serif); font-weight: 400; font-size: 24px; line-height: 1.2; color: var(--color-ink, #0F1B2D); text-wrap: balance; } .ds-rule-body { margin: 12px 0 0; max-width: 52ch; font-family: var(--font-text, 'Libre Caslon Text', Georgia, serif); font-size: 18px; line-height: 1.6; color: var(--color-slate, #4A5A6E); } .ds-rule-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; padding-bottom: 1px; border-bottom: 1px solid var(--color-coral, #D9644A); color: var(--color-ink, #0F1B2D); font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; } .ds-rule-link:focus-visible { outline: 2px solid var(--color-coral, #D9644A); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ledger",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "The margin index: figures under one ink hairline, pinned beside the letter.",
+      "html": "<figure class=\"ds-ledger\"><dl class=\"ds-ledger-list\"><div class=\"ds-ledger-row\"><dd class=\"ds-ledger-value\">15 min</dd><dd class=\"ds-ledger-label\">per tax filing translated, down from 3 to 8 hours</dd></div><div class=\"ds-ledger-row\"><dd class=\"ds-ledger-value\">200+</dd><dd class=\"ds-ledger-label\">analyst hours a year returned</dd></div></dl><figcaption class=\"ds-ledger-caption\">Figures come from client baselines and pilot records.</figcaption></figure>",
+      "css": ".ds-ledger { margin: 0; max-width: 260px; } .ds-ledger-list { margin: 0; border-top: 1px solid var(--color-ink, #0F1B2D); } .ds-ledger-row { border-bottom: 1px solid var(--color-mist, #E4E8EE); padding: 16px 0; } .ds-ledger-value { margin: 0; font-family: var(--font-display, 'Libre Caslon Display', Georgia, serif); font-size: 30px; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; color: var(--color-ink, #0F1B2D); } .ds-ledger-label, .ds-ledger-caption { margin: 6px 0 0; font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 14px; line-height: 1.5; color: var(--color-slate, #4A5A6E); } .ds-ledger-caption { margin-top: 16px; }"
+    },
+    {
+      "name": "Dot List",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Points under a running head: a 6px ink dot, slate serif text at a 62ch measure.",
+      "html": "<ul class=\"ds-dot-list\"><li class=\"ds-dot-item\"><span class=\"ds-dot\"></span><span>An agent that translates each PDF and keeps the original layout intact.</span></li><li class=\"ds-dot-item\"><span class=\"ds-dot\"></span><span>An Excel version of every document, ready for analysis.</span></li></ul>",
+      "css": ".ds-dot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; color: var(--color-slate, #4A5A6E); font-family: var(--font-text, 'Libre Caslon Text', Georgia, serif); font-size: 18px; line-height: 1.6; } .ds-dot-item { display: flex; align-items: flex-start; gap: 16px; max-width: 62ch; } .ds-dot { flex: none; display: inline-block; width: 6px; height: 6px; margin-top: 0.65em; border-radius: 9999px; background: var(--color-ink, #0F1B2D); }"
+    },
+    {
+      "name": "Progress Rule",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "The scorecard's progress: a 1px mist rule with a square-ended ink fill.",
+      "html": "<div class=\"ds-progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"10\" aria-valuenow=\"4\"><span class=\"ds-progress-fill\" style=\"width: 40%\"></span></div><p class=\"ds-progress-text\">Question 4 of 10</p>",
+      "css": ".ds-progress { width: 100%; height: 1px; overflow: hidden; background: var(--color-mist, #E4E8EE); } .ds-progress-fill { display: block; height: 100%; background: var(--color-ink, #0F1B2D); transition: width 200ms; } .ds-progress-text { margin: 12px 0 0; font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-slate, #4A5A6E); } @media (prefers-reduced-motion: reduce) { .ds-progress-fill { transition: none; } }"
+    },
+    {
+      "name": "Case Tabs",
+      "kind": "chip",
+      "refersTo": "link-marked",
+      "description": "Typographic tabs: label text whose transparent underline turns coral when selected.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Tax</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Finance</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Legal</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">HR</button></div>",
+      "css": ".ds-tabs { display: flex; flex-wrap: wrap; gap: 8px 24px; } .ds-tab { min-height: 44px; padding: 0 0 1px; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: none; color: var(--color-slate, #4A5A6E); font-family: var(--font-sans-ui, 'Albert Sans', system-ui, sans-serif); font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: color 150ms; } .ds-tab:hover { color: var(--color-ink, #0F1B2D); } .ds-tab[aria-selected=\"true\"] { color: var(--color-ink, #0F1B2D); border-bottom-color: var(--color-coral, #D9644A); } .ds-tab:focus-visible { outline: 2px solid var(--color-coral, #D9644A); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-tab { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Letter",
+    "overview": "The site is a letter on the firm's letterhead with documents enclosed. The ground is white, the way a sheet of correspondence is; everything on it is set in ink, in a text serif at a reading size, down one measured column. Proof is not shouted in a stats band: it arrives as an enclosed document, a cream sheet carrying a statement of hours with ruled rows and right-set figures, the kind of report the firm promises its clients monthly. The reader is a skeptical owner, and the page earns trust by looking like something they could audit rather than something that was marketed at them.\n\nDensity is editorial and unhurried. Sections open with a hairline across the page and a running head that sits in the left margin and pins while its content scrolls, as a heading in a letter would. Labels are small, tracked, uppercase sans, the running heads and folios of a printed document. Figures are set in the display serif with lining, tabular numerals so they align in columns. There are no cards, no icons, no rounded chrome, no fills except the one ink button and the enclosed sheets. Coral, the brand's one warm color, is used as a mark: a one-pixel underline, a rule above the \"after\" column, a tab indicator, never a surface and never a fill.\n\nThe build confirmed what the direction rejected: the category hero photograph, pill buttons, and the four-number band. The one piece of motion is a 240 ms settle on enclosed documents as they enter; nothing else on the page moves except a 160 ms color change on buttons and a 200 ms fade on tab panels.",
+    "keyCharacteristics": [
+      "White ground; paper reserved for enclosed documents",
+      "Ink for text and the single filled button",
+      "Coral as a one-pixel mark, never a fill; bars and bullets are ink",
+      "Hairline rules (1px, ink or mist) are the only structure",
+      "Caslon display and text serif; Albert Sans small-caps labels",
+      "Zero radius everywhere; no icons; no cards",
+      "One 240 ms settle; otherwise still"
+    ],
+    "rules": [
+      { "name": "The One Mark Rule", "body": "Coral appears as a 1px underline, rule, or indicator, at most one or two per screen, and never as a background, a bar, a bullet, a button fill, or a text color. Its rarity is what makes it read as a pen mark.", "section": "colors" },
+      { "name": "The Enclosure Rule", "body": "Paper is a document, not a section. It appears only on a .sheet that carries a typeset artifact (a statement, a form, a case sheet) and never as a band or page background.", "section": "colors" },
+      { "name": "The Protected Palette Rule", "body": "Ink #0F1B2D, paper #F7F5F0, coral #D9644A, slate #4A5A6E, mist #E4E8EE, and white #FFFFFF are fixed by the owner. Redistribute them freely; never replace them, add a seventh hue, or recolor the logo. Tints and shades of these six are permitted for states and depth (the sheet shadows are ink at 6% and 35%).", "section": "colors" },
+      { "name": "The One Weight Rule", "body": "Every serif heading and every figure is Caslon at weight 400. Emphasis is size, position, or a hairline, never bold serif. Albert Sans goes to 500 for labels and 600 for buttons; 700 serif exists only for inline strong text.", "section": "typography" },
+      { "name": "The Small-Caps Running Head Rule", "body": "Anything that names, numbers, or points is set in the label style: 12.5px Albert Sans, 0.12em, uppercase. A link in this style carries a 1px coral underline as a border, not text-decoration.", "section": "typography" },
+      { "name": "The Enclosure-Only Shadow Rule", "body": "A shadow means \"this is a separate sheet lying on the letter\". It appears under enclosed documents and plates and nowhere else; never under buttons, menus, or hover states.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground white and reserve paper (#F7F5F0) for .sheet documents that carry a typeset artifact.",
+      "Do use ink for every heading, figure, and body line, and fill only the primary button with it.",
+      "Do mark with coral: a 1px underline, a 1px rule, a 40px by 1px indicator. One or two marks per screen.",
+      "Do fill bars, bullets, and progress with ink on mist; a 6px ink dot is the list bullet.",
+      "Do structure with 1px hairlines (ink to open, mist to divide) and 28–32px of padding around each ruled entry.",
+      "Do set every figure as a Caslon numeral with lining tabular numerals, right-aligned where it sits in a column.",
+      "Do set labels, folios, nav, and secondary links as 12.5px Albert Sans, 0.12em, uppercase.",
+      "Do pin the left margin column (sticky, top: 112px) and let it release when the section ends.",
+      "Do keep motion to the 240 ms settle on the entering statement, the 160 ms button color change, the 200 ms panel fade, and the 200 ms progress-width change, each removed under prefers-reduced-motion.",
+      "Do use the protected logo files from public/brand/ unchanged, scaled uniformly only."
+    ],
+    "donts": [
+      "Don't add a seventh color, recolor the six brand colors, or use coral as a background, bar, bullet, button fill, or text color.",
+      "Don't set a section on an ink ground; the page stays white end to end, and the dark .btn-on-dark variant in the stylesheet is unused.",
+      "Don't round a corner: controls and surfaces are 0px. The bullet dot and range thumb are the only circles.",
+      "Don't draw cards. A boxed, bordered, shadowed container is not in this world; a paper sheet is a document, not a card.",
+      "Don't use icons, glyphs, or arrow characters where a word or a figure can do the job.",
+      "Don't bold a serif heading or figure; weight stays at 400 and hierarchy comes from size.",
+      "Don't add shadows outside .sheet and .sheet-white, or lift anything on hover.",
+      "Don't run an animation longer than 300 ms or animate anything other than opacity, transform, and color.",
+      "Don't use a full-bleed hero photograph, a pill button, or a stats band; figures live in the ledger and the statement."
+    ]
+  }
+}

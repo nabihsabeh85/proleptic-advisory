@@ -8,40 +8,31 @@ type LedgerProps = {
 };
 
 /**
- * Figures set like a ledger: value in the serif on the left, the fact on the
- * right, a hairline between rows. Reads as evidence, not as a stats banner.
+ * The margin index: a narrow column of figures under one hairline, set the
+ * way a letter's marginalia would be.
  */
 export function Ledger({ items, caption, tone = "light", className = "" }: LedgerProps) {
   if (items.length === 0) return null;
   const dark = tone === "dark";
   const rule = dark ? "border-slate" : "border-ink";
+  const soft = dark ? "border-slate" : "border-mist";
   const value = dark ? "text-paper" : "";
   const text = dark ? "text-mist" : "text-slate";
   return (
     <figure className={className}>
-      <dl>
+      <dl className={`border-t ${rule}`}>
         {items.map((stat) => (
-          <div
-            key={stat.value}
-            className={`grid grid-cols-[minmax(112px,auto)_1fr] items-baseline gap-x-6 border-t ${rule} py-5 md:grid-cols-[160px_1fr]`}
-          >
+          <div key={stat.value} className={`border-b ${soft} py-4`}>
             <dt className="sr-only">{stat.label}</dt>
-            <dd
-              className={`numeral text-[36px] md:text-[44px] ${value}`}
-              aria-hidden="true"
-            >
+            <dd className={`numeral text-[30px] ${value}`} aria-hidden="true">
               {stat.value}
             </dd>
-            <dd className={`text-[16px] leading-[1.5] md:text-[17px] ${text}`}>
-              {stat.label}
-            </dd>
+            <dd className={`text-small mt-1.5 ${text}`}>{stat.label}</dd>
           </div>
         ))}
       </dl>
       {caption ? (
-        <figcaption className={`text-small mt-5 max-w-[60ch] ${text}`}>
-          {caption}
-        </figcaption>
+        <figcaption className={`text-small mt-4 ${text}`}>{caption}</figcaption>
       ) : null}
     </figure>
   );

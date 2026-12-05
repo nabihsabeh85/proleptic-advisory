@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction D · Tested & Tagged</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Chivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --steel: #e9edeb;
+    --steel-line: #c5ccc9;
+    --hivis: #f2c230;
+    --hivis-deep: #d9a915;
+    --ink: #121212;
+    --sub: #3f4642;
+    --pass: #2e7d4f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: var(--steel); color: var(--ink);
+    font-family: "Chivo", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection { background: var(--hivis); color: var(--ink); }
+
+  header { display: flex; align-items: center; justify-content: space-between; height: 92px; padding: 0 64px; border-bottom: 1px solid var(--steel-line); }
+  header img { height: 46px; display: block; }
+  nav { display: flex; gap: 32px; align-items: center; font-size: 16px; font-weight: 500; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a.call { background: var(--ink); color: var(--hivis); padding: 12px 20px; font-weight: 700; font-family: "Barlow Semi Condensed", sans-serif; font-size: 18px; letter-spacing: .02em; }
+
+  main { position: relative; height: calc(900px - 92px); }
+  .copy { position: absolute; left: 64px; top: 92px; width: 600px; }
+  h1 { font-weight: 900; font-size: 88px; line-height: .96; letter-spacing: -.03em; }
+  .lede { margin-top: 26px; font-size: 21px; line-height: 1.5; color: var(--sub); max-width: 34ch; }
+  .actions { margin-top: 38px; display: flex; gap: 24px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; height: 58px; padding: 0 28px; background: var(--hivis); color: var(--ink); font-family: "Barlow Semi Condensed", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .02em; text-decoration: none; box-shadow: 0 2px 0 var(--hivis-deep), 0 10px 20px rgba(0,0,0,.12); }
+  .link { font-weight: 700; font-size: 18px; color: var(--ink); text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: var(--pass); }
+
+  /* Tags hang from one rail at the top right. */
+  .rail { position: absolute; top: 0; right: 0; width: 640px; height: 6px; background: #9aa39f; }
+  .tag {
+    position: absolute; width: 330px; padding: 64px 26px 26px;
+    background: var(--hivis);
+    clip-path: polygon(14% 0, 86% 0, 100% 8%, 100% 100%, 0 100%, 0 8%);
+    font-family: "Barlow Semi Condensed", sans-serif;
+    box-shadow: 0 30px 40px rgba(0,0,0,.2);
+    transform-origin: 50% 0;
+  }
+  .tag::before { /* the punched eyelet */
+    content: ""; position: absolute; top: 20px; left: 50%; width: 26px; height: 26px; margin-left: -13px;
+    border-radius: 50%; background: var(--steel); box-shadow: 0 0 0 5px #fff inset, 0 0 0 1px var(--hivis-deep);
+  }
+  .string { position: absolute; width: 2px; background: #6f7672; transform-origin: 50% 100%; }
+  .t1 { right: 120px; top: 96px; transform: rotate(-2deg); z-index: 4; width: 360px; }
+  .t2 { right: 300px; top: 70px; transform: rotate(-11deg); z-index: 3; filter: brightness(.96); }
+  .t3 { right: 20px; top: 60px; transform: rotate(9deg); z-index: 2; filter: brightness(.93); }
+  .tag h2 { font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: .01em; text-transform: uppercase; }
+  .tag dl { margin-top: 18px; display: grid; grid-template-columns: 120px 1fr; border-top: 2px solid var(--ink); }
+  .tag dt, .tag dd { padding: 9px 0; border-bottom: 1px solid rgba(18,18,18,.35); font-size: 17px; }
+  .tag dt { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; padding-top: 11px; }
+  .tag dd { font-weight: 700; font-family: "Chivo", sans-serif; }
+  .tag dd.result { color: var(--pass); font-size: 30px; font-weight: 900; padding: 4px 0; }
+  .tag .sign { margin-top: 14px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .tag .serial { font-family: "Chivo", sans-serif; font-weight: 500; letter-spacing: 0; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../../public/brand/logo-primary.png" alt="Proleptic Advisory">
+    <nav aria-label="Main">
+      <a href="#">Solutions</a><a href="#">Training</a><a href="#">Support</a><a href="#">Case studies</a><a href="#">About</a>
+      <a class="call" href="#">Book a call</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="copy">
+      <h1>AI that shows up in the numbers.</h1>
+      <p class="lede">We build AI agents on the platforms you already own, train your people to run them, and report the hours they give back.</p>
+      <div class="actions">
+        <a class="btn" href="#">See the case studies</a>
+        <a class="link" href="#">Take the 3-minute AI scorecard</a>
+      </div>
+    </div>
+
+    <span class="rail" aria-hidden="true"></span>
+
+    <article class="tag t3" aria-hidden="true">
+      <h2>NDA first pass</h2>
+      <dl><dt>Baseline</dt><dd>45–90 min</dd><dt>Measured</dt><dd class="result">4 min</dd></dl>
+    </article>
+    <article class="tag t2" aria-hidden="true">
+      <h2>Investor questionnaires</h2>
+      <dl><dt>Baseline</dt><dd>4–8 h a week</dd><dt>Returned</dt><dd class="result">200+ h</dd></dl>
+    </article>
+    <article class="tag t1">
+      <h2>Tax filing translation</h2>
+      <dl>
+        <dt>Baseline</dt><dd>3–8 hours per filing</dd>
+        <dt>Measured</dt><dd class="result">15 min</dd>
+        <dt>Platform</dt><dd>Microsoft Copilot Studio</dd>
+        <dt>Measured by</dt><dd>Client analytics team</dd>
+      </dl>
+      <p class="sign"><span>Released · in production</span><span class="serial">Case 01</span></p>
+    </article>
+  </main>
+</body>
+</html>

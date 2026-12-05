@@ -170,6 +170,15 @@ export const site = {
       ] as Stat[],
       note: "Figures come from client baselines, sign-offs, and pilot records. Pilot and target figures are labeled as such in each case study.",
     },
+    statement: {
+      title: "Statement of hours returned",
+      prepared: "Prepared from client baselines and pilot records",
+      intro:
+        "The figures below are the ones our clients' own teams measured. Each line links to its case study.",
+      columns: { task: "Engagement", before: "Before", after: "Measured" },
+      note: "Pilot and target figures are labeled as such. Client names are withheld under confidentiality agreements.",
+      link: { label: "All five case studies", href: "/case-studies" },
+    },
     services: {
       eyebrow: "WHAT WE DO",
       title: "Three ways we work with you.",

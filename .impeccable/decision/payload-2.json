@@ -1,0 +1,47 @@
+{
+  "title": "Choose the visual direction for Proleptic Advisory",
+  "question": "Round two. The three directions you saw are retired. Content, case studies, logo, and functionality stay as they are. The roll still runs degraded (no outside challengers).",
+  "options": [
+    {
+      "id": "inspection-tag",
+      "kind": "assigned",
+      "label": "Tested & Tagged",
+      "kicker": "THE ROLL",
+      "lineage": "Inspection tags and calibration certificates: the paperwork that says a thing was measured, tested, and released",
+      "thesis": "Every result is an inspection tag: baseline, measured, result, owner, signed off.",
+      "palette": ["#f2c230", "#121212", "#2e7d4f", "#e9edeb", "#ffffff"],
+      "materials": ["hi-vis safety yellow card", "punched eyelet and string", "printed inspection fields", "pass-green check"],
+      "viewport": "A large yellow inspection tag hangs on the right with Baseline / Measured / Result / Owner fields filled in; three more tags fan behind it; headline and actions on a cool steel ground to the left.",
+      "risk": "Industrial and loud; if the tags multiply it reads as a safety catalogue rather than a consultancy.",
+      "raised": [],
+      "html": ".impeccable/decision/d-inspection-tag.html"
+    },
+    {
+      "id": "swiss-estimate",
+      "kind": "pick",
+      "label": "The Annual Report, Swiss",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "International Typographic Style annual reports: flat colour fields, flush-left grotesk, strict grid",
+      "thesis": "The first thing you touch is your own number: the hours estimator is the hero, set on a deep blue field.",
+      "palette": ["#1f3aa8", "#ffffff", "#0f1530", "#d9644a", "#e6e9f2"],
+      "materials": ["flat ultramarine field", "white grid panel", "flush-left grotesk", "logo coral as the only warm note"],
+      "viewport": "Ultramarine field across the screen; huge white flush-left headline top-left; a white grid panel bottom-right holds the working estimator sliders with hours and dollars per year.",
+      "risk": "Swiss modernism is a familiar corporate language; it wins on clarity and the live estimator, not on surprise.",
+      "html": ".impeccable/decision/e-swiss-estimate.html"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "Navy-and-blue consulting site, played straight and executed well (UI/UX Pro Max's trust-and-authority baseline).",
+    "palette": ["#0f172a", "#0369a1", "#f8fafc", "#334155"],
+    "materials": ["clean grid", "rounded photo", "navy stats band", "Garamond headings over Lato"],
+    "viewport": "Headline and two buttons left, a document photo right, a navy band of four results below.",
+    "risk": "Indistinguishable from most consultancies by design.",
+    "html": ".impeccable/decision/c-standard.html"
+  },
+  "steer": true
+}

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
-import { Eyebrow } from "@/components/Eyebrow";
 import { ScorecardResult } from "@/components/ScorecardResult";
 import { site } from "@/content/site";
 import { fill } from "@/lib/env";
@@ -90,13 +89,25 @@ export function Scorecard() {
 
   if (step === "intro") {
     return (
-      <div>
-        <Eyebrow>{intro.eyebrow}</Eyebrow>
-        <h1 className="text-display mt-4 max-w-[20ch]">{intro.title}</h1>
-        <p className="text-body-lg measure mt-6">{intro.body}</p>
-        <Button onClick={() => setStep("question")} className="mt-10">
-          {intro.start}
-        </Button>
+      <div className="grid gap-12 md:min-h-[calc(100vh-96px)] md:grid-cols-[minmax(0,1fr)_260px] md:gap-20">
+        <div>
+          <h1 className="text-display max-w-[20ch]">{intro.title}</h1>
+          <p className="text-body-lg measure mt-6">{intro.body}</p>
+          <Button onClick={() => setStep("question")} className="mt-10">
+            {intro.start}
+          </Button>
+        </div>
+        <aside aria-label={site.home.levels.title} className="md:pt-3">
+          <h2 className="index-number">{site.home.levels.title}</h2>
+          <ol role="list" className="rule mt-4">
+            {site.home.levels.items.map((level) => (
+              <li key={level.number} className="rule-soft border-t-0 border-b py-4">
+                <span className="text-h3 block">{level.name}</span>
+                <span className="text-small mt-1 block">{level.line}</span>
+              </li>
+            ))}
+          </ol>
+        </aside>
       </div>
     );
   }
@@ -115,10 +126,10 @@ export function Scorecard() {
         aria-valuemax={TOTAL_QUESTIONS}
         aria-valuenow={index + 1}
         aria-valuetext={progressText}
-        className="h-2 w-full overflow-hidden rounded-full bg-mist"
+        className="h-px w-full overflow-hidden bg-mist"
       >
         <div
-          className="h-full rounded-full bg-ink transition-[width] duration-200 motion-reduce:transition-none"
+          className="h-full bg-ink transition-[width] duration-200 motion-reduce:transition-none"
           style={{ width: `${((index + 1) / TOTAL_QUESTIONS) * 100}%` }}
         />
       </div>

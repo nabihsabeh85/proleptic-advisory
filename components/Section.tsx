@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 type Tone = "paper" | "white" | "ink";
 
 const TONES: Record<Tone, string> = {
-  paper: "bg-paper text-slate",
-  white: "bg-white text-slate",
+  white: "bg-white text-ink",
+  paper: "bg-paper text-ink",
   ink: "bg-ink text-paper",
 };
 
@@ -22,7 +22,7 @@ type SectionProps = {
 export function Section({
   children,
   id,
-  tone = "paper",
+  tone = "white",
   divider = false,
   labelledBy,
   className = "",
@@ -32,9 +32,13 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${TONES[tone]} py-[72px] md:py-[112px] ${divider ? "border-t border-mist" : ""} ${className}`}
+      className={`${TONES[tone]} py-20 md:py-28 ${className}`}
     >
-      <div className={`container-page ${innerClassName}`}>{children}</div>
+      <div
+        className={`container-page ${divider ? "rule pt-12 md:pt-16" : ""} ${innerClassName}`}
+      >
+        {children}
+      </div>
     </section>
   );
 }

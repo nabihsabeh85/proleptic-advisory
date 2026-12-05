@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { site } from "@/content/site";
 import { env } from "@/lib/env";
@@ -32,7 +31,6 @@ export function MobileMenu() {
 
   useEffect(() => {
     if (!open) return;
-
     panelRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -82,35 +80,28 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu-panel"
         onClick={() => (open ? close(false) : setOpen(true))}
-        className="-mr-2 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control px-2 text-[16px] font-medium text-ink"
+        className="index-number -mr-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-ink"
       >
-        {open ? (
-          <X className="size-6" aria-hidden="true" />
-        ) : (
-          <Menu className="size-6" aria-hidden="true" />
-        )}
-        <span>{open ? site.brand.menuClose : site.brand.menuOpen}</span>
+        {open ? site.brand.menuClose : site.brand.menuOpen}
       </button>
 
       <div
         id="mobile-menu-panel"
         ref={panelRef}
-        className={`absolute inset-x-0 top-full border-b border-mist bg-paper transition-[transform,opacity,visibility] duration-200 ease-out motion-reduce:transition-none ${
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-2 opacity-0"
+        className={`absolute inset-x-0 top-full z-40 border-t border-ink bg-white transition-[opacity,visibility] duration-200 ease-out motion-reduce:transition-none ${
+          open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <nav aria-label={site.brand.mainNavLabel} className="container-page py-6">
-          <ul role="list" className="space-y-1">
+        <nav aria-label={site.brand.mainNavLabel} className="container-page py-8">
+          <ul role="list">
             {site.nav.map((item) => {
               const active = pathname === item.href || pathname === `${item.href}/`;
               return (
-                <li key={item.href}>
+                <li key={item.href} className="rule-soft">
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className="flex min-h-12 items-center font-serif text-[26px] font-medium text-ink"
+                    className="text-h3 flex min-h-14 items-center"
                   >
                     {item.label}
                   </Link>
@@ -118,7 +109,7 @@ export function MobileMenu() {
               );
             })}
           </ul>
-          <Button href={env.bookingReview} className="mt-6 w-full">
+          <Button href={env.bookingReview} className="mt-8 w-full">
             {site.brand.bookCall}
           </Button>
         </nav>

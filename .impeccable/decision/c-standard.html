@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C · The category standard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f172a; --slate: #334155; --muted: #475569;
+    --blue: #0369a1; --bg: #f8fafc; --line: #e2e8f0; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1440px; height: 900px; overflow: hidden; background: var(--bg); color: var(--navy); font-family: "Lato", system-ui, sans-serif; }
+  header { display: flex; align-items: center; justify-content: space-between; height: 84px; padding: 0 80px; background: var(--white); border-bottom: 1px solid var(--line); }
+  header img { height: 44px; display: block; }
+  nav { display: flex; gap: 32px; align-items: center; font-size: 16px; }
+  nav a { color: var(--slate); text-decoration: none; }
+  nav a.call { background: var(--blue); color: #fff; padding: 12px 20px; border-radius: 6px; font-weight: 700; }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; padding: 80px 80px 56px; align-items: center; }
+  h1 { font-family: "EB Garamond", serif; font-weight: 600; font-size: 68px; line-height: 1.04; letter-spacing: -.01em; }
+  .lede { margin-top: 22px; font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 38ch; }
+  .actions { margin-top: 32px; display: flex; gap: 14px; }
+  .btn { height: 54px; padding: 0 26px; display: inline-flex; align-items: center; border-radius: 6px; font-weight: 700; font-size: 17px; text-decoration: none; }
+  .primary { background: var(--blue); color: #fff; box-shadow: 0 6px 16px rgba(3,105,161,.22); }
+  .secondary { border: 1.5px solid var(--navy); color: var(--navy); }
+  .photo { height: 440px; border-radius: 12px; background: url("../../public/images/solutions-1600.webp") center/cover; box-shadow: 0 20px 50px rgba(15,23,42,.18); }
+
+  .stats { margin: 0 80px; background: var(--navy); border-radius: 12px; display: grid; grid-template-columns: repeat(4, 1fr); color: #fff; }
+  .stat { padding: 26px 28px; border-left: 1px solid rgba(255,255,255,.12); }
+  .stat:first-child { border-left: none; }
+  .stat b { font-family: "EB Garamond", serif; font-size: 40px; font-weight: 600; display: block; }
+  .stat span { font-size: 15px; color: #cbd5e1; line-height: 1.4; display: block; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../../public/brand/logo-primary.png" alt="Proleptic Advisory">
+    <nav aria-label="Main">
+      <a href="#">Solutions</a><a href="#">Training</a><a href="#">Support</a><a href="#">Case studies</a><a href="#">About</a>
+      <a class="call" href="#">Book a call</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div>
+      <h1>AI that shows up in the numbers.</h1>
+      <p class="lede">We build AI agents on the platforms you already own, train your people to run them, and report the hours they give back.</p>
+      <div class="actions"><a class="btn primary" href="#">See the case studies</a><a class="btn secondary" href="#">Take the AI scorecard</a></div>
+    </div>
+    <div class="photo" role="img" aria-label="Two people reviewing documents at a table"></div>
+  </section>
+  <section class="stats" aria-label="Results">
+    <div class="stat"><b>15 min</b><span>per tax filing, down from 3–8 hours</span></div>
+    <div class="stat"><b>200+</b><span>analyst hours a year returned</span></div>
+    <div class="stat"><b>4 min</b><span>NDA first pass, in pilot</span></div>
+    <div class="stat"><b>10 agents</b><span>across five business units</span></div>
+  </section>
+</body>
+</html>

@@ -11,7 +11,10 @@ export function DotList({ items, tone = "light", className = "" }: DotListProps)
     <ul role="list" className={`space-y-4 ${color} ${className}`}>
       {items.map((item) => (
         <li key={item} className="flex items-start gap-4">
-          <span className="dot mt-[0.6em] size-2" aria-hidden="true" />
+          <span
+            className={`mt-[0.65em] inline-block size-1.5 flex-none rounded-full ${tone === "dark" ? "bg-paper" : "bg-ink"}`}
+            aria-hidden="true"
+          />
           <span className="measure">{item}</span>
         </li>
       ))}

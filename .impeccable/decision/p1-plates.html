@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 1 · Plates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0f1b2d; --paper:#f7f5f0; --coral:#d9644a; --slate:#4a5a6e; --mist:#e4e8ee; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { min-height: 100vh; overflow: hidden; background: var(--ink); color: var(--paper); font-family: "Schibsted Grotesk", system-ui, sans-serif; }
+  ::selection { background: var(--coral); color: var(--paper); }
+
+  /* The plate: a photo toned to ink and paper, nothing else. */
+  .plate { position: fixed; inset: 0; overflow: hidden; }
+  .plate img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: grayscale(1) contrast(1.15) brightness(.95); transform: scale(1.04); animation: settle 1400ms cubic-bezier(.2,.7,.1,1) both; }
+  .plate::after { content: ""; position: absolute; inset: 0; background: var(--ink); mix-blend-mode: multiply; opacity: .92; }
+  .plate::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(15,27,45,.55) 0%, rgba(15,27,45,0) 26%, rgba(15,27,45,0) 46%, rgba(15,27,45,.9) 100%); }
+  @keyframes settle { from { transform: scale(1.1); } to { transform: scale(1.04); } }
+
+  header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 34px 56px; }
+  header img { height: 48px; width: auto; display: block; }
+  nav { display: flex; gap: 36px; align-items: center; font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+  nav a { color: var(--paper); text-decoration: none; opacity: .86; }
+  nav a.call { opacity: 1; border: 1px solid rgba(247,245,240,.6); padding: 11px 20px; border-radius: 999px; }
+
+  .title { position: absolute; z-index: 2; left: 56px; bottom: 210px; max-width: 900px; }
+  h1 { font-weight: 400; font-size: 96px; line-height: 1; letter-spacing: -.035em; }
+  h1 .dot { display: inline-block; width: .16em; height: .16em; border-radius: 50%; background: var(--coral); margin-left: .06em; vertical-align: .08em; }
+  .lede { margin-top: 26px; font-size: 20px; line-height: 1.5; max-width: 44ch; color: rgba(247,245,240,.82); }
+
+  /* Caption bar: the plate's printed caption, carrying proof and action. */
+  .caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr) auto; align-items: end; gap: 0; border-top: 1px solid rgba(247,245,240,.28); padding: 26px 56px 34px; }
+  .fig { padding-right: 32px; }
+  .fig b { display: block; font-weight: 500; font-size: 34px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .fig span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: rgba(247,245,240,.7); max-width: 24ch; }
+  .actions { display: flex; gap: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; }
+  .ghost { color: var(--paper); font-weight: 500; font-size: 16px; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--coral); white-space: nowrap; }
+  .credit { position: absolute; z-index: 2; right: 56px; bottom: 150px; font-size: 12px; color: rgba(247,245,240,.55); writing-mode: vertical-rl; transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { .plate img { animation: none; } }
+
+  @media (max-width: 700px) {
+    header { padding: 22px 20px; } header img { height: 38px; } nav a:not(.call) { display: none; }
+    .title { left: 20px; right: 20px; bottom: 300px; } h1 { font-size: 46px; } .lede { font-size: 17px; }
+    .caption { grid-template-columns: 1fr 1fr; row-gap: 18px; padding: 20px; } .fig b { font-size: 26px; } .fig:nth-child(n+3) { display: none; }
+    .actions { grid-column: 1 / -1; } .credit { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="plate" aria-hidden="true"><img src="../../public/images/solutions-1600.webp" alt=""></div>
+  <header>
+    <img src="../../public/brand/logo-reverse.png" alt="Proleptic Advisory">
+    <nav aria-label="Main"><a href="#">Solutions</a><a href="#">Training</a><a href="#">Support</a><a href="#">Case studies</a><a href="#">About</a><a class="call" href="#">Book a call</a></nav>
+  </header>
+  <div class="title">
+    <h1>AI that shows up in the numbers<span class="dot" aria-hidden="true"></span></h1>
+    <p class="lede">We build AI agents on the platforms you already own, train your people to run them, and report the hours they give back.</p>
+  </div>
+  <p class="credit">Photograph: Olena Kholina, Unsplash</p>
+  <div class="caption">
+    <div class="fig"><b>15 min</b><span>per tax filing, down from 3 to 8 hours</span></div>
+    <div class="fig"><b>200+ h</b><span>finance analyst hours returned a year</span></div>
+    <div class="fig"><b>4 min</b><span>NDA first pass with a redline, in pilot</span></div>
+    <div class="fig"><b>10 agents</b><span>in delivery across five business units</span></div>
+    <div class="actions"><a class="btn" href="#">See the case studies</a><a class="ghost" href="#">Take the AI scorecard</a></div>
+  </div>
+</body>
+</html>

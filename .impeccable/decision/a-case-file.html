@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A · The Case File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --manila: #d6b25e;
+    --manila-deep: #c39d47;
+    --manila-edge: #a9853a;
+    --press: #24493b;      /* pressboard classification green */
+    --press-ink: #e9e2cc;
+    --stamp: #c8432b;      /* index-tab and stamp red, kin to the logo dot */
+    --carbon: #1b1a16;
+    --form: #f6f2e6;       /* time-sheet form stock, used only on paper inserts */
+    --rule: #b8c7d6;       /* ledger-blue form rules */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #8a6c2c;
+    font-family: "Archivo", system-ui, sans-serif;
+    color: var(--carbon);
+  }
+  ::selection { background: var(--stamp); color: #fff; }
+
+  /* The page is one manila folder, seen flat, tabs along the top edge. */
+  .folder {
+    position: absolute; inset: 56px 40px 0 40px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,0) 30%),
+      var(--manila);
+    border-radius: 0 6px 0 0;
+    box-shadow: 0 -1px 0 var(--manila-edge) inset, 0 18px 40px rgba(40,25,0,.35);
+  }
+  .tabs {
+    position: absolute; top: -44px; left: 0; right: 0; height: 44px;
+    display: flex; align-items: flex-end; gap: 6px;
+  }
+  .tab {
+    height: 38px; padding: 0 22px;
+    display: flex; align-items: center;
+    background: var(--manila-deep);
+    border-radius: 6px 6px 0 0;
+    font-stretch: 85%; font-weight: 600; font-size: 15px; letter-spacing: .02em;
+    color: var(--carbon); text-decoration: none;
+    box-shadow: 0 -1px 0 var(--manila-edge) inset;
+  }
+  .tab.logo { background: var(--manila); height: 44px; padding: 0 26px; }
+  .tab.logo img { height: 34px; display: block; }
+  .tab.active { background: var(--manila); height: 44px; }
+  .tab.call {
+    margin-left: auto; background: var(--stamp); color: #fff; height: 44px;
+    font-weight: 700;
+  }
+
+  .inside {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: 1fr 560px; gap: 64px;
+    padding: 72px 80px 0 96px;
+  }
+
+  /* A typed label strip carries the file name, as a real folder would. */
+  .label {
+    display: inline-block; background: var(--form);
+    padding: 8px 14px; font-family: "Courier Prime", monospace; font-size: 15px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.15);
+    transform: rotate(-.6deg);
+  }
+  h1 {
+    margin-top: 0;
+    font-stretch: 72%; font-weight: 800;
+    font-size: 104px; line-height: .92; letter-spacing: -.01em;
+    text-transform: uppercase;
+    max-width: 9ch;
+  }
+  .lede { margin-top: 28px; font-size: 21px; line-height: 1.45; max-width: 34ch; font-weight: 450; }
+  .actions { margin-top: 40px; display: flex; gap: 22px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; height: 56px; padding: 0 28px;
+    background: var(--press); color: var(--press-ink);
+    font-stretch: 85%; font-weight: 700; font-size: 18px; letter-spacing: .03em;
+    text-decoration: none; border-radius: 3px;
+    box-shadow: 0 2px 0 #142b22, 0 8px 16px rgba(20,43,34,.25);
+  }
+  .link { font-weight: 650; font-size: 18px; color: var(--carbon); text-decoration: underline; text-decoration-color: var(--stamp); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+  /* The proof is a time sheet clipped inside the folder. */
+  .sheet {
+    position: relative; align-self: start;
+    background: var(--form);
+    background-image: repeating-linear-gradient(180deg, transparent 0 55px, var(--rule) 55px 56px);
+    background-position: 0 92px;
+    padding: 28px 30px 30px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 22px 40px rgba(60,40,0,.28);
+    transform: rotate(.8deg);
+  }
+  .clip {
+    position: absolute; top: -26px; left: 46px; width: 120px; height: 46px;
+    border: 5px solid #8d8f92; border-bottom: none; border-radius: 14px 14px 0 0;
+  }
+  .sheet-head {
+    display: grid; grid-template-columns: 1fr 110px 120px; gap: 12px;
+    font-stretch: 80%; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    padding-bottom: 14px; border-bottom: 2px solid var(--carbon);
+  }
+  .row { display: grid; grid-template-columns: 1fr 110px 120px; gap: 12px; align-items: center; height: 56px; }
+  .task { font-size: 16px; font-weight: 500; line-height: 1.2; }
+  .before { font-family: "Courier Prime", monospace; font-size: 17px; text-decoration: line-through; text-decoration-color: var(--stamp); color: #55503f; }
+  .stamp {
+    justify-self: start;
+    font-stretch: 70%; font-weight: 900; font-size: 22px; letter-spacing: .04em;
+    color: var(--stamp); border: 3px solid var(--stamp); border-radius: 4px; padding: 2px 8px;
+    transform: rotate(-4deg); opacity: .92; white-space: nowrap;
+    mix-blend-mode: multiply;
+  }
+  .foot { margin-top: 14px; font-family: "Courier Prime", monospace; font-size: 13px; color: #55503f; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="folder">
+    <nav class="tabs" aria-label="Main">
+      <a class="tab logo" href="#"><img src="../../public/brand/logo-primary.png" alt="Proleptic Advisory"></a>
+      <a class="tab active" href="#">Solutions</a>
+      <a class="tab" href="#">Training</a>
+      <a class="tab" href="#">Support</a>
+      <a class="tab" href="#">Case studies</a>
+      <a class="tab" href="#">About</a>
+      <a class="tab call" href="#">Book a call</a>
+    </nav>
+
+    <div class="inside">
+      <div>
+        <h1>AI that shows up in the numbers.</h1>
+        <p class="lede">We build AI agents on the platforms you already own, train your people to run them, and report the hours they give back.</p>
+        <div class="actions">
+          <a class="btn" href="#">See the case studies</a>
+          <a class="link" href="#">Take the 3-minute AI scorecard</a>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <span class="clip" aria-hidden="true"></span>
+        <div class="sheet-head"><span>Task</span><span>Before</span><span>After</span></div>
+        <div class="row"><span class="task">Tax filing, translated</span><span class="before">3–8 h</span><span class="stamp">15 MIN</span></div>
+        <div class="row"><span class="task">Investor questionnaires, per year</span><span class="before">4–8 h/wk</span><span class="stamp">200+ H</span></div>
+        <div class="row"><span class="task">NDA first pass (pilot)</span><span class="before">45–90 m</span><span class="stamp">4 MIN</span></div>
+        <div class="row"><span class="task">Agents in delivery</span><span class="before">0</span><span class="stamp">10</span></div>
+        <p class="foot">Figures from client baselines, sign-offs, and pilot records. Pilot and target figures labeled in each case study.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

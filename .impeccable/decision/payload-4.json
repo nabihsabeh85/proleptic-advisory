@@ -1,0 +1,73 @@
+{
+  "title": "Five refined concepts for Proleptic Advisory",
+  "question": "Steer: more elegant and more professional. Every earlier concept is retired. Logo, brand colors, content, case studies, and functionality are fixed. Open a card's preview to see it at full size.",
+  "options": [
+    {
+      "id": "atrium",
+      "kind": "assigned",
+      "label": "The Atrium",
+      "kicker": "THE ROLL",
+      "lineage": "A dark marble lobby with one shaft of light: law firms and private banks",
+      "thesis": "A centred, monumental first screen: light serif headline in a shaft of light on ink, four results in one ruled line below.",
+      "palette": ["#0f1b2d", "#f7f5f0", "#d9644a", "#4a5a6e"],
+      "materials": ["ink hall", "one soft light from above", "Spectral Light with an italic turn", "Onest small caps"],
+      "viewport": "Logo and small-caps nav; a centred light-serif headline with the last words in italic; a paper button and a coral-underlined link; the four results in a single ruled row at the foot.",
+      "risk": "Centred and dark can feel like a hotel brand; it stays premium only if the type is restrained and the light stays subtle.",
+      "raised": [],
+      "html": ".impeccable/decision/e3-atrium.html"
+    },
+    {
+      "id": "letter",
+      "kind": "pick",
+      "label": "The Letter",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "A letter on the firm's letterhead: one column, wide margins, a side index",
+      "thesis": "The quietest page in the category: a single measured column of Caslon on white, with the results as a margin index.",
+      "palette": ["#ffffff", "#0f1b2d", "#4a5a6e", "#d9644a"],
+      "materials": ["white stock", "Libre Caslon Display and Text", "Albert Sans small caps", "one hairline index"],
+      "viewport": "Small-caps nav; a 640px column holds the headline and a serif lede; a small ink button and a coral-underlined link; a narrow index in the right margin lists the four results.",
+      "risk": "The most understated option; it depends on perfect typesetting and will not shout on a crowded screen.",
+      "html": ".impeccable/decision/e1-letter.html"
+    },
+    {
+      "id": "gallery",
+      "kind": "grounded",
+      "label": "The Gallery",
+      "lineage": "A framed photograph with a wide mat and its plaque",
+      "thesis": "One photograph, matted and framed in white, beside a plaque-set headline in an inscriptional serif.",
+      "palette": ["#f7f5f0", "#ffffff", "#0f1b2d", "#d9644a"],
+      "materials": ["white frame and mat", "toned photograph", "Marcellus capitals", "Figtree"],
+      "viewport": "Left, a tall framed photo with a plate caption; right, the headline, lede, actions, and a four-up results strip under a rule.",
+      "risk": "A split hero is the category's commonest shape; the frame and the caption discipline are what lift it.",
+      "html": ".impeccable/decision/e2-gallery.html"
+    },
+    {
+      "id": "spread",
+      "kind": "grounded",
+      "label": "The Spread",
+      "lineage": "An open book: the firm's printed review, two pages on one gutter",
+      "thesis": "The page is a book spread: the claim on the left page, the contents of the case studies on the right.",
+      "palette": ["#e4e8ee", "#f7f5f0", "#ffffff", "#0f1b2d", "#d9644a"],
+      "materials": ["mist table", "paper left page, white right page", "gutter shadow", "Besley with Public Sans"],
+      "viewport": "A two-page book sits on a mist ground; left page carries headline, lede, and actions; right page is a contents list of all five case studies with their figures and folios.",
+      "risk": "Skeuomorphic objects date quickly if overdone; the gutter must stay a whisper, not a render.",
+      "html": ".impeccable/decision/e4-spread.html"
+    },
+    {
+      "id": "bands",
+      "kind": "grounded",
+      "label": "The Bands",
+      "lineage": "A printed annual review's results pages: one finding per line, a photograph at the end of each",
+      "thesis": "Each result is a full-width band: a serif numeral, the finding, and a toned photograph crop.",
+      "palette": ["#f7f5f0", "#ffffff", "#0f1b2d", "#4a5a6e", "#d9644a"],
+      "materials": ["alternating paper and white bands", "Gloock numerals", "Work Sans", "monochrome photo crops"],
+      "viewport": "Headline left, lede and actions right; below, three full-width bands, each with numeral, sentence, and an image crop, alternating paper and white.",
+      "risk": "Rows can read as a table if the numerals and photographs are not generous.",
+      "html": ".impeccable/decision/e5-bands.html"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "steer": true
+}
