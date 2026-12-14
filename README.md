@@ -27,7 +27,7 @@ See `.env.example`. All keys start with `NEXT_PUBLIC_` and are inlined at build 
 | `NEXT_PUBLIC_FORM_SCORECARD`, `NEXT_PUBLIC_FORM_CONTACT` | Formspree endpoints                        | The form shows "This form is not connected yet" and the build prints a warning |
 | `NEXT_PUBLIC_BOOKING_URL_REVIEW`                         | Calendar booking link (opens in a new tab) | Buttons link to `/contact`                                                     |
 | `NEXT_PUBLIC_CF_ANALYTICS_TOKEN`                         | Cloudflare Web Analytics                   | The script is not rendered                                                     |
-| `NEXT_PUBLIC_CONTACT_EMAIL`                              | Public email                               | Falls back to `hello@prolepticadvisory.com`                                    |
+| `NEXT_PUBLIC_CONTACT_EMAIL`                              | Public email                               | Falls back to `nabih@nabihsabeh.com`                                           |
 | `NEXT_PUBLIC_LINKEDIN_URL`                               | LinkedIn company page                      | The LinkedIn links are hidden                                                  |
 
 ## Where things live
@@ -84,31 +84,29 @@ Everything the site and the company email depend on. Login emails and passwords 
 
 ### Email addresses
 
-| Address                       | Type                                                                                                                                |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `nabih@prolepticadvisory.com` | Main mailbox / login on the domain                                                                                                  |
-| `hello@prolepticadvisory.com` | Alias of Nabih's user; mail lands in the same inbox. This is the public address on the site (`NEXT_PUBLIC_CONTACT_EMAIL` fallback). |
-
-To send as `hello@`: Gmail → Settings → Accounts → Send mail as.
+| Address                  | Type                                                                                                                                                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nabih@nabihsabeh.com`   | Public contact address on the site and destination for both Formspree forms (since 2026-12-14).                                                                                                                       |
+| `@prolepticadvisory.com` | Retired on 2026-12-14: the aliases were removed from the Workspace user. The domain stays verified in Google Workspace and its MX still points to Google, so mail sent to any @prolepticadvisory.com address bounces. |
 
 ### DNS records (Cloudflare)
 
-| Type  | Name                | Value                                                      | Purpose                                                                                              |
-| ----- | ------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| CNAME | `@`                 | `proleptic-advisory.pages.dev` (proxied)                   | Website                                                                                              |
-| CNAME | `www`               | `proleptic-advisory.pages.dev` (proxied)                   | Website                                                                                              |
-| MX    | `@`                 | `smtp.google.com`, priority 1                              | Google receives the domain's email                                                                   |
-| TXT   | `@`                 | `v=spf1 include:_spf.google.com ~all`                      | SPF: Google may send for the domain                                                                  |
-| TXT   | `@`                 | `google-site-verification=…`                               | Proves domain ownership to Google. Do not delete.                                                    |
-| TXT   | `google._domainkey` | `v=DKIM1; k=rsa; p=…`                                      | DKIM: Google signs outgoing mail. Generated in admin.google.com → Apps → Gmail → Authenticate email. |
-| TXT   | `_dmarc`            | `v=DMARC1; p=none; rua=mailto:nabih@prolepticadvisory.com` | DMARC in report-only mode. Tighten to `p=quarantine` once reports look clean.                        |
+| Type  | Name                | Value                                                      | Purpose                                                                                                                         |
+| ----- | ------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| CNAME | `@`                 | `proleptic-advisory.pages.dev` (proxied)                   | Website                                                                                                                         |
+| CNAME | `www`               | `proleptic-advisory.pages.dev` (proxied)                   | Website                                                                                                                         |
+| MX    | `@`                 | `smtp.google.com`, priority 1                              | Google receives the domain's email                                                                                              |
+| TXT   | `@`                 | `v=spf1 include:_spf.google.com ~all`                      | SPF: Google may send for the domain                                                                                             |
+| TXT   | `@`                 | `google-site-verification=…`                               | Proves domain ownership to Google. Do not delete.                                                                               |
+| TXT   | `google._domainkey` | `v=DKIM1; k=rsa; p=…`                                      | DKIM: Google signs outgoing mail. Generated in admin.google.com → Apps → Gmail → Authenticate email.                            |
+| TXT   | `_dmarc`            | `v=DMARC1; p=none; rua=mailto:nabih@prolepticadvisory.com` | DMARC in report-only mode. The report address was retired on 2026-12-14; change it to `nabih@nabihsabeh.com` or reports bounce. |
 
 Porkbun's email forwarding records (`fwd1/fwd2.porkbun.com` MX and the Porkbun SPF) were removed when Google mail was set up.
 
 ### Still to set up
 
 - [ ] **Formspree** (formspree.io): two forms, "Website contact" and "Scorecard results", with the restricted domain set to `prolepticadvisory.com`. Put the endpoints in `NEXT_PUBLIC_FORM_CONTACT` and `NEXT_PUBLIC_FORM_SCORECARD`.
-- [ ] **Google Calendar appointment schedule**: "30-minute scoping call" on `nabih@prolepticadvisory.com`, with Google Meet. Put the booking link in `NEXT_PUBLIC_BOOKING_URL_REVIEW`.
+- [ ] **Google Calendar appointment schedule**: "30-minute scoping call" on `nabih@nabihsabeh.com`, with Google Meet. Put the booking link in `NEXT_PUBLIC_BOOKING_URL_REVIEW`.
 - [ ] **Cloudflare Pages environment variables**: add the values above (Production and Preview), then Deployments → Retry deployment. Delete `NEXT_PUBLIC_FORM_TALK` and `NEXT_PUBLIC_BOOKING_URL_TALK` if present.
 - [ ] **Cloudflare Web Analytics**: optional; token goes in `NEXT_PUBLIC_CF_ANALYTICS_TOKEN`.
 - [ ] **LinkedIn company page**: optional; URL goes in `NEXT_PUBLIC_LINKEDIN_URL`.

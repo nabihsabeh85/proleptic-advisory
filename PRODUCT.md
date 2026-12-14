@@ -40,7 +40,7 @@ Every engagement starts with a recorded baseline and ends with a number the clie
 - **Site pages:** Home, Solutions, Training, Support, Case studies, AI Maturity Scorecard (10 yes/no questions, 4 maturity levels, result shown without email), About, Contact, Privacy, 404.
 - **Interactive pieces on Home:** services tabs, a before-and-after case study explorer, and an hours-back estimator (people, hours per week, share of time removed, hourly cost; assumes 46 working weeks; default share is a conservative 50%).
 - **Stack:** Next.js static export, TypeScript, Tailwind CSS, hosted on Cloudflare Pages; push to `main` deploys. All copy lives in `content/site.ts`. No new dependencies without the owner's approval.
-- **Forms:** Formspree (contact, scorecard results), delivered to nabih@prolepticadvisory.com. No cookies, no third-party trackers; analytics, if enabled, is Cloudflare Web Analytics only.
+- **Forms:** Formspree (contact, scorecard results), delivered to nabih@nabihsabeh.com (since 2026-12-14; the @prolepticadvisory.com addresses were retired). The site's public contact address is also nabih@nabihsabeh.com. No cookies, no third-party trackers; analytics, if enabled, is Cloudflare Web Analytics only.
 - **Booking:** a Google Calendar appointment schedule is planned; until its link is set, booking buttons go to `/contact`.
 - **Open decision, commercial model:** pricing and engagement terms (for example a pilot followed by a retainer) are undecided. Do not show prices, fee structures, guarantees, or engagement terms on the site until the owner decides.
 - **Legal entity:** the LLC is not yet formed; the copyright line reads "Proleptic Advisory" until it is.

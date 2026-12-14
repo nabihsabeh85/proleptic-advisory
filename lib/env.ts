@@ -6,8 +6,7 @@ export const env = {
   formContact: trimmed(process.env.NEXT_PUBLIC_FORM_CONTACT),
   bookingReview: trimmed(process.env.NEXT_PUBLIC_BOOKING_URL_REVIEW) || "/contact",
   analyticsToken: trimmed(process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN),
-  contactEmail:
-    trimmed(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "hello@prolepticadvisory.com",
+  contactEmail: trimmed(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "nabih@nabihsabeh.com",
   linkedinUrl: trimmed(process.env.NEXT_PUBLIC_LINKEDIN_URL),
 } as const;
 
