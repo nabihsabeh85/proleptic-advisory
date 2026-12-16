@@ -10,8 +10,8 @@ type FigureProps = {
 
 /**
  * A photograph set as a plate: white mat, toned to the brand, with a small
- * caption and credit beneath. Placeholder imagery until the firm's own
- * photographs replace it.
+ * caption beneath. Credits stay in content/site.ts and are not shown.
+ * Placeholder imagery until the firm's own photographs replace it.
  */
 export function Figure({
   photo,
@@ -34,10 +34,7 @@ export function Figure({
         decoding="async"
         className={`${aspect} w-full object-cover mix-blend-multiply brightness-[1.12] contrast-[0.98] grayscale`}
       />
-      <figcaption className="index-number mt-4 flex flex-wrap justify-between gap-x-6 gap-y-1">
-        <span className="text-ink">{photo.caption}</span>
-        <span>{photo.credit}</span>
-      </figcaption>
+      <figcaption className="index-number mt-4 text-ink">{photo.caption}</figcaption>
     </figure>
   );
 }

@@ -49,8 +49,8 @@ npm run todos
 
 - **Logo files.** Replace the PNGs in `brand-source/` and run `npm run logo`. This crops each logo, makes the background transparent, writes `public/brand/`, regenerates `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`, and the logo dimensions in `lib/logo-assets.json`. When SVG versions arrive, drop `logo-primary.svg`, `logo-reverse.svg`, and `monogram.svg` into `public/brand/` and run `npm run logo`; the `Logo` component then uses them.
 - **Open Graph image.** `npm run og` writes a placeholder `public/og-image.png`. Replace the file with final artwork when ready.
-- **Photography.** `public/images/*-800.webp` and `*-1600.webp` are Unsplash photos (free license; credits in `content/site.ts` under `photos`). Swap any of them by replacing both sizes and updating the `photos` entry.
-- **Case studies.** The `caseStudies` array in `content/site.ts` holds the five published engagements. Client names are withheld; edit or add entries there.
+- **Photography.** `public/images/*-800.webp` and `*-1600.webp` are Unsplash photos (free license; credits are recorded in `content/site.ts` under `photos` and are not shown on the page). Swap any of them by replacing both sizes and updating the `photos` entry.
+- **Case studies.** The `caseStudies` array in `content/site.ts` holds the four published engagements. Client names are withheld; edit or add entries there.
 
 ## Checks
 

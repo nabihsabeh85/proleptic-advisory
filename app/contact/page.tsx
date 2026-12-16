@@ -16,13 +16,19 @@ type Option = { key: string; title: string; cta: string; href: string; detail?: 
 export default function ContactPage() {
   const { title, body, options } = site.contact;
 
+  // Until a calendar link is set, the booking URL falls back to this page,
+  // so the card would only reload it. Show it once the link is real.
   const cards: Option[] = [
-    {
-      key: "book",
-      title: options.book.title,
-      cta: options.book.cta,
-      href: env.bookingReview,
-    },
+    ...(isExternal(env.bookingReview)
+      ? [
+          {
+            key: "book",
+            title: options.book.title,
+            cta: options.book.cta,
+            href: env.bookingReview,
+          },
+        ]
+      : []),
     {
       key: "email",
       title: options.email.title,

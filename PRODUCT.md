@@ -19,7 +19,7 @@ Secondary visitors, confirmed by existing pages: people who take the AI Maturity
 Proleptic Advisory is an AI consultancy offering three services:
 
 - **AI Solutions:** designing and building AI agents that finish real back-office tasks end to end (document translation and extraction, questionnaires and due diligence, contract first-pass review, employee and HR support, reporting).
-- **Training & Enablement:** academies, builder certification, coaching, office hours, and executive briefings so clients can build and run agents themselves.
+- **Training & Enablement:** platform training, an advanced builder course, coaching, office hours, and executive briefings so clients can build and run agents themselves.
 - **Support & Managed AI:** monitoring, accuracy checks, and a monthly value report for agents in production.
 
 The website exists to win a first conversation. Success is a qualified visitor booking a 30-minute scoping call, taking the scorecard, or sending a message.
@@ -31,9 +31,9 @@ Every engagement starts with a recorded baseline and ends with a number the clie
 ## Operating Context
 
 - Delivery cadence: request to working agent in four to six weeks. Steps: Discover (agree the result, record the baseline), Build (on the client's platform, tested on real documents), Train (alongside the build), Hand over (named owner, documentation, monthly number).
-- Platforms named on the site: Microsoft 365 Copilot and Copilot Studio, Claude, Google Workspace with Gemini, ServiceNow.
+- Platforms the site says we build on: Microsoft Copilot Studio and Claude (ServiceNow appears in one case study). Gemini is not claimed as a build or training platform because no case study backs it.
 - Meetings in person, on Microsoft Teams, or on Google Meet, in the client's time zone.
-- Headquartered in South Florida; works with clients across the Americas, Europe, and Asia Pacific.
+- Headquartered in South Florida; takes on engagements anywhere, in the client's time zone. The site does not claim existing clients in named regions.
 
 ## Capabilities and Constraints
 
@@ -58,10 +58,21 @@ Every engagement starts with a recorded baseline and ends with a number the clie
 
 ## Evidence on Hand
 
-- **Five case studies** in `content/site.ts`, rewritten from the owner's "AI Agent Case Studies" deck: tax filing translation (15 min per document, down from 3–8 hours), investor questionnaires (about 90% right on first pass, 200–400 analyst hours a year), NDA first pass (4 min, pilot), HR policy agent (one month from takeover to pilot, target about 10,000 cases a year deflected), and an agent delivery program (10 agents across 5 business units in 5 months). Client names withheld; pilot and target figures labeled as such.
-- **Approved, anonymized:** these engagements come from the owner's work for their current employer, which approved publishing them in anonymized form (confirmed by the owner on 2026-12-05). The client stays unnamed: future work must not add detail that could identify it (industry specifics, geography, team names, exact dates) and must not present the engagements as five separate clients.
+- **Four case studies** in `content/site.ts`, rewritten from the owner's "AI Agent Case Studies" deck: tax filing translation (15 min per document, down from 3–8 hours), investor questionnaires (about 90% right on first pass, 200–400 analyst hours a year), NDA first pass (4 min, pilot), and HR policy agent (one month from takeover to pilot, target about 10,000 cases a year deflected). A fifth, the agent delivery program (10 agents across 5 business units), was removed by the owner on 2026-12-16 because the figure read as small; do not restore it or cite "10 agents". Client names withheld; pilot and target figures labeled as such.
+- **Approved, anonymized:** these engagements come from the owner's work for their current employer, which approved publishing them in anonymized form (confirmed by the owner on 2026-12-05). The client stays unnamed: future work must not add detail that could identify it (industry specifics, geography, team names, exact dates) and must not present the engagements as separate clients.
 - **Third-party statistic:** "About 5% of enterprise AI pilots reach rapid revenue growth" (MIT NANDA, _The GenAI Divide: State of AI in Business 2025_), cited with its source.
 - **Photography:** five Unsplash photos with credits in `content/site.ts` under `photos`.
+- **Buyer-review rules (owner-approved, 2026-12-16):** after a review of the site as a prospective customer, the owner approved these standing rules. Do not reintroduce the old wording.
+  - No "clients" in the plural and no "confidentiality agreements": the disclosure reads "Published with approval, in anonymized form."
+  - No claim of clients in named regions.
+  - Never call a pilot "in production" or "shipped". Two of the four agents are in production (tax, finance) and two are in pilot (legal, HR).
+  - Headline figures are measured results only. The HR target (about 10,000 cases a year) appears only in that case study's outcome, labeled as a target. The finance case leads with about 90% right on the first pass.
+  - Support copy makes no staffing or cadence promises (no named engineer, daily support line, or "one automation a month"); response times are "agreed before we start".
+  - No anecdotes about agents inventing answers. Say that accuracy targets are set before the build and met before release.
+  - Delivery time is "four to six weeks" everywhere. The call is a "30-minute scoping call" everywhere.
+  - Training is "platform training" and a "builder course": no "academy", "corporate university", or certification of people. Certification of an agent before release is fine.
+  - Photo credits are kept in `content/site.ts` but not shown on the page.
+  - The contact page shows the booking card only when a real calendar link is set.
 - **Absent, never fabricate:** testimonials or client quotes, client names or logos, awards, certifications, team bios, press mentions, prices.
 
 ## Product Principles

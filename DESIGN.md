@@ -243,7 +243,7 @@ Typographic and square, one filled. Set in Albert Sans 600, 13px, 0.1em uppercas
 
 ### Marked links
 
-The letter's hyperlink. A label-style link (`.index-number`, 12.5px, 0.12em, uppercase, ink) on a 44px hit height with a 1px coral `border-bottom` and 1px bottom padding. Used for every secondary action ("Take the 3-minute AI scorecard", "Explore AI solutions", "All five case studies"). Links set in running text or in a document row (statement row titles, case index titles) are plain ink with no underline at rest and take a 1px coral underline at 5px offset on hover; `.link` is the inline variant that carries the coral underline at rest.
+The letter's hyperlink. A label-style link (`.index-number`, 12.5px, 0.12em, uppercase, ink) on a 44px hit height with a 1px coral `border-bottom` and 1px bottom padding. Used for every secondary action ("Take the 3-minute AI scorecard", "Explore AI solutions", "All four case studies"). Links set in running text or in a document row (statement row titles, case index titles) are plain ink with no underline at rest and take a 1px coral underline at 5px offset on hover; `.link` is the inline variant that carries the coral underline at rest.
 
 ### Sheets (enclosed documents)
 

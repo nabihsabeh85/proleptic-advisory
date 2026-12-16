@@ -75,7 +75,7 @@ const photos = {
   about: {
     file: "about",
     alt: "A tree-lined street between high-rise buildings in Miami.",
-    caption: "Headquartered in South Florida. Working across time zones.",
+    caption: "South Florida, where the firm is based.",
     credit: "Photograph: Nicholas Fuentes, Unsplash",
   },
 } satisfies Record<string, Photo>;
@@ -85,7 +85,7 @@ export const site = {
     name: "Proleptic Advisory",
     tagline: "Act before the future arrives.",
     serviceArea:
-      "Headquartered in South Florida. Working with clients across the Americas, Europe, and Asia Pacific.",
+      "Headquartered in South Florida. Working remotely or on site, in your time zone.",
     // TODO(owner): change to "Proleptic Advisory LLC" once the LLC is formed
     copyright: "© 2026 Proleptic Advisory",
     skipLink: "Skip to content",
@@ -149,23 +149,19 @@ export const site = {
     },
     stats: {
       eyebrow: "RESULTS IN NUMBERS",
-      title: "What client teams got back.",
+      title: "What the teams got back.",
       items: [
         {
           value: "15 min",
           label: "per tax filing translated, down from 3 to 8 hours of manual work",
         },
         {
-          value: "200+",
-          label: "finance analyst hours a year returned on investor questionnaires",
+          value: "~90%",
+          label: "of investor questionnaire answers right on the first pass",
         },
         {
           value: "4 min",
           label: "for a first-pass NDA review with a tracked-changes redline, in pilot",
-        },
-        {
-          value: "10 agents",
-          label: "in delivery across five business units within five months",
         },
       ] as Stat[],
       note: "Figures come from client baselines, sign-offs, and pilot records. Pilot and target figures are labeled as such in each case study.",
@@ -174,10 +170,10 @@ export const site = {
       title: "Statement of hours returned",
       prepared: "Prepared from client baselines and pilot records",
       intro:
-        "The figures below are the ones our clients' own teams measured. Each line links to its case study.",
+        "Each figure below was recorded by the team that did the work. Each line links to its case study.",
       columns: { task: "Engagement", before: "Before", after: "Measured" },
-      note: "Pilot and target figures are labeled as such. Client names are withheld under confidentiality agreements.",
-      link: { label: "All five case studies", href: "/case-studies" },
+      note: "Pilot and target figures are labeled as such. Published with approval, in anonymized form.",
+      link: { label: "All four case studies", href: "/case-studies" },
     },
     services: {
       eyebrow: "WHAT WE DO",
@@ -203,8 +199,8 @@ export const site = {
           summary:
             "Your people learn to build, run, and govern agents, so the capability stays in-house.",
           points: [
-            "Copilot Studio, Claude, and Gemini academies",
-            "Builder certification",
+            "Copilot Studio and Claude training",
+            "An advanced builder course",
             "Coaching and weekly office hours",
             "Executive briefings",
           ],
@@ -219,7 +215,7 @@ export const site = {
             "Monitoring and maintenance",
             "Monthly accuracy checks",
             "A one-page value report",
-            "One new automation a month",
+            "Ongoing improvements",
           ],
           link: { label: "Explore Support", href: "/support" },
         },
@@ -228,7 +224,7 @@ export const site = {
     explorer: {
       eyebrow: "CASE STUDIES",
       title: "Before and after.",
-      intro: "Five engagements. Pick one.",
+      intro: "Four engagements. Pick one.",
       tabsLabel: "Case studies",
       before: "Before",
       after: "After",
@@ -273,14 +269,7 @@ export const site = {
           slug: "hr-policy-agent",
           label: "HR",
           before: "A project that had stalled for four months.",
-          after:
-            "Pilot in one month, with a target of about 10,000 HR cases a year deflected.",
-        },
-        {
-          slug: "agent-delivery-program",
-          label: "Program",
-          before: "No agent team or lifecycle, and requests queued for months.",
-          after: "10 agents in delivery across five business units within five months.",
+          after: "Pilot in one month, signed off by HR leadership.",
         },
       ],
     },
@@ -303,7 +292,7 @@ export const site = {
     },
     howWeWork: {
       eyebrow: "HOW WE WORK",
-      title: "Request to working agent in six weeks.",
+      title: "Request to working agent in four to six weeks.",
       steps: [
         {
           when: "Week 0",
@@ -311,7 +300,7 @@ export const site = {
           body: "Agree the result and record today's baseline.",
         },
         {
-          when: "Weeks 1–5",
+          when: "From week 1",
           title: "Build",
           body: "Build on your platform, test on your documents.",
         },
@@ -321,7 +310,7 @@ export const site = {
           body: "Your builders and users learn as we go.",
         },
         {
-          when: "Week 6",
+          when: "Weeks 4–6",
           title: "Hand over",
           body: "A named owner and a number to report monthly.",
         },
@@ -366,7 +355,7 @@ export const site = {
         { title: "Baseline first", body: "We measure today before we build anything." },
         {
           title: "Test before release",
-          body: "An agent ships only when it stops inventing answers.",
+          body: "Accuracy targets are set before the build and met before release.",
         },
         {
           title: "People decide",
@@ -433,8 +422,8 @@ export const site = {
       title: "Investor due diligence questionnaires drafted in minutes",
       summary:
         "A finance team answered the same questions from scattered sources, with wording that drifted from one questionnaire to the next. An agent now drafts every answer from an approved source, with a citation.",
-      metric: "200+",
-      metricLabel: "analyst hours a year returned to the team",
+      metric: "~90%",
+      metricLabel: "of answers right on the first pass",
       status: "In production",
       problem: [
         "Finance spent four to eight hours a week drafting due diligence answers.",
@@ -491,7 +480,7 @@ export const site = {
         "Employees were opening HR cases for questions that policy already answered, and a prior attempt had stalled for four months. We took it over and reached pilot in one month.",
       metric: "1 month",
       metricLabel: "from takeover to pilot",
-      status: "Signed off, target of ~10,000 cases a year deflected",
+      status: "Pilot, signed off by HR leadership",
       problem: [
         "Employees raised HR cases for questions the policy library already answered.",
         "Policy differs by country, so a single wrong answer is a compliance risk.",
@@ -510,49 +499,21 @@ export const site = {
       outcome:
         "One month from takeover to pilot. Signed off by HR leadership, with a target of about 10,000 HR cases a year deflected.",
     },
-    {
-      slug: "agent-delivery-program",
-      function: "Company-wide",
-      platform: "Delivery program",
-      title: "An AI agent delivery team, built from zero",
-      summary:
-        "No agent team, no lifecycle, and no build environment. Five months later: one lifecycle, environments for each business unit, and ten agents in delivery.",
-      metric: "10 agents",
-      metricLabel: "in delivery across five business units",
-      status: "Ongoing",
-      problem: [
-        "No agent team, lifecycle, or build environment existed.",
-        "Business requests waited in a queue for months.",
-        "Leadership had no view of what any agent was worth.",
-      ],
-      built: [
-        "One lifecycle for every agent: requirements, build, test, certification, release.",
-        "Development and test environments for each business unit.",
-        "A tracker with owner, status, and hours saved for every agent.",
-      ],
-      approach: [
-        "Trained two internal builders who now each lead three agents.",
-        "One named owner per agent, and certification before production.",
-        "The client's IT group adopted the certification model as its own standard.",
-      ],
-      outcome:
-        "Ten agents in delivery across five business units within five months. Each one took four to six weeks to build.",
-    },
   ] as CaseStudy[],
 
   caseStudiesPage: {
     metadata: {
       title: "Case Studies | Proleptic Advisory",
       description:
-        "AI agents that reached production: tax translation, investor questionnaires, NDA review, HR policy support, and an enterprise agent delivery program.",
+        "Four AI agents, two in production and two in pilot: tax translation, investor questionnaires, NDA review, and HR policy support.",
     },
     hero: {
       eyebrow: "CASE STUDIES",
-      title: "AI agents that reached production.",
-      body: "Five engagements across tax, finance, legal, HR, and a company-wide delivery program. Each one went from request to working build in four to six weeks, and each one has a number the client's own team measured.",
+      title: "AI agents in production and in pilot.",
+      body: "Four engagements across tax, finance, legal, and HR. Each one went from request to working build in four to six weeks. Two are in production and two are in pilot.",
     },
     disclosure:
-      "Client names are withheld under confidentiality agreements. Figures are the clients' own baselines, pilot results, and targets, labeled as such.",
+      "Published with approval, in anonymized form. Figures are the teams' own baselines, pilot results, and targets, labeled as such.",
     principles: {
       eyebrow: "ON EVERY ENGAGEMENT",
       title: "Four things we do each time.",
@@ -563,7 +524,7 @@ export const site = {
         },
         {
           title: "Test before release",
-          body: "We held one agent back until it stopped citing a revenue figure that appeared in none of its sources.",
+          body: "Accuracy targets are agreed before the build. An agent is released only when it meets them.",
         },
         {
           title: "People decide",
@@ -586,7 +547,7 @@ export const site = {
     metadata: {
       title: "AI Solutions | Proleptic Advisory",
       description:
-        "Custom AI agents for document processing, questionnaires, contract review, employee support, and reporting. Built on Microsoft Copilot Studio, Claude, or Gemini, and measured against a baseline.",
+        "Custom AI agents for document processing, questionnaires, contract review, employee support, and reporting. Built on Microsoft Copilot Studio or Claude, and measured against a baseline.",
     },
     hero: {
       eyebrow: "AI SOLUTIONS",
@@ -656,7 +617,7 @@ export const site = {
     },
     proof: {
       eyebrow: "PROOF",
-      title: "Agents we have shipped.",
+      title: "Agents we have built.",
       slugs: ["tax-translation", "nda-review", "hr-policy-agent"],
     },
     cta: {
@@ -670,7 +631,7 @@ export const site = {
     metadata: {
       title: "AI Training & Enablement | Proleptic Advisory",
       description:
-        "Copilot Studio and Claude academies, builder certification, coaching, and executive briefings so your people can build and run AI agents without outside help.",
+        "Copilot Studio and Claude training, an advanced builder course, coaching, and executive briefings so your people can build and run AI agents without outside help.",
     },
     hero: {
       eyebrow: "TRAINING & ENABLEMENT",
@@ -681,7 +642,7 @@ export const site = {
     outcomes: {
       title: "What you get",
       items: [
-        "Internal builders who can take an agent from requirements to certified release.",
+        "Internal builders who can take an agent from requirements to a tested release.",
         "Business users who know what the agent will and will not do, and what to check.",
         "Leaders with a shared language for AI maturity, governance, and value.",
       ],
@@ -692,16 +653,16 @@ export const site = {
       body: "Hands-on, on your own documents and platforms.",
       items: [
         {
-          title: "Platform academies",
-          body: "Multi-session academies on Microsoft Copilot Studio, Claude, and Gemini, designed to run through your corporate university or learning platform.",
+          title: "Platform training",
+          body: "Multi-session training on Microsoft Copilot Studio and Claude, run live or through the learning platform you already use.",
         },
         {
-          title: "Builder certification",
-          body: "An advanced course that certifies builders in how agents are specified, built, tested, and released, aligned to your governance model.",
+          title: "Builder course",
+          body: "An advanced course in how agents are specified, built, tested, and released, aligned to your governance model.",
         },
         {
           title: "Builder coaching",
-          body: "Named builders coached one to one until each can lead agents independently. In one program, two builders went on to lead three agents each.",
+          body: "Named builders coached one to one until each can lead agents independently.",
         },
         {
           title: "Office hours",
@@ -720,7 +681,7 @@ export const site = {
     proof: {
       eyebrow: "PROOF",
       title: "Enablement in practice.",
-      slugs: ["agent-delivery-program", "nda-review"],
+      slugs: ["nda-review", "tax-translation"],
     },
     cta: {
       title: "Build the capability in-house.",
@@ -733,7 +694,7 @@ export const site = {
     metadata: {
       title: "AI Support & Managed Services | Proleptic Advisory",
       description:
-        "Monitoring, maintenance, accuracy checks, and monthly value reporting for AI agents in production. A named owner on your side and a named engineer on ours.",
+        "Monitoring, maintenance, accuracy checks, and monthly value reporting for AI agents in production. A named owner on your side and a named contact on ours.",
     },
     hero: {
       eyebrow: "SUPPORT & MANAGED AI",
@@ -744,7 +705,7 @@ export const site = {
     outcomes: {
       title: "What you get",
       items: [
-        "A named engineer who knows your agents and a response time you can hold us to.",
+        "A named contact who knows your agents, and response times agreed before we start.",
         "Monthly accuracy checks against the targets set before each build.",
         "A monthly value report: hours saved per agent, converted to dollars.",
       ],
@@ -756,7 +717,7 @@ export const site = {
       items: [
         {
           title: "Monitoring and maintenance",
-          body: "Usage, failures, and platform changes watched for you, with fixes applied before your users notice.",
+          body: "Usage, failures, and platform changes watched for you, with fixes agreed with your owner.",
         },
         {
           title: "Accuracy and source checks",
@@ -767,12 +728,12 @@ export const site = {
           body: "Hours saved per agent, converted to dollars, in a one-page report for your leadership team.",
         },
         {
-          title: "User support line",
+          title: "Support channel",
           body: "A direct channel for your business owners and users, with answers in plain language and a fix when one is needed.",
         },
         {
           title: "Continuous improvement",
-          body: "One improvement or new automation added each month, prioritized by hours saved.",
+          body: "Improvements and new automations, prioritized by hours saved.",
         },
         {
           title: "Governance reviews",
@@ -789,7 +750,7 @@ export const site = {
         },
         {
           title: "Operate",
-          body: "Monitoring, maintenance, and the support line run every day. Issues are logged and resolved against agreed response times.",
+          body: "Monitoring, maintenance, and the support channel run through the month. Issues are logged and resolved against agreed response times.",
         },
         {
           title: "Report",
@@ -797,14 +758,9 @@ export const site = {
         },
         {
           title: "Grow",
-          body: "One improvement or new automation each month, ranked by the hours it returns.",
+          body: "Improvements and new automations, ranked by the hours they return.",
         },
       ],
-    },
-    proof: {
-      eyebrow: "PROOF",
-      title: "Agents we keep running.",
-      slugs: ["investor-questionnaires", "hr-policy-agent"],
     },
     cta: {
       title: "Keep your agents working and measured.",
@@ -909,7 +865,7 @@ export const site = {
     ],
     cta: {
       title: "What would you like to do next?",
-      book: "Book a free 30-minute review",
+      book: "Book a 30-minute scoping call",
     },
     leadForm: {
       title: "Prefer we reach out?",
@@ -951,7 +907,7 @@ export const site = {
         },
         {
           title: "Training & Enablement",
-          body: "Academies, builder certification, coaching, and executive briefings so the capability stays with your people.",
+          body: "Platform training, a builder course, coaching, and executive briefings so the capability stays with your people.",
         },
         {
           title: "Support & Managed AI",
@@ -966,12 +922,12 @@ export const site = {
         "We record the baseline before we build, and we report hours saved from day 30.",
         "Agents draft, flag, and route. Your experts decide.",
         "Your team owns what we build: the agent, the documentation, and the environment. No lock-in.",
-        "We build on Microsoft Copilot Studio, Claude, and Google Gemini, and we say which fits before you commit.",
+        "We build on Microsoft Copilot Studio and Claude, and we say which fits before you commit.",
       ],
     },
     whereWeWork: {
       title: "Where we work",
-      body: "Proleptic Advisory is headquartered in South Florida and works with clients across the Americas, Europe, and Asia Pacific. Engagements run in person, on Microsoft Teams, or on Google Meet, in your time zone.",
+      body: "Proleptic Advisory is headquartered in South Florida and takes on engagements anywhere. Meetings run in person, on Microsoft Teams, or on Google Meet, in your time zone.",
     },
     theName: {
       title: "The name",
@@ -987,7 +943,7 @@ export const site = {
     metadata: {
       title: "Contact | Proleptic Advisory",
       description:
-        "Book a 30-minute scoping call, send an email, or message Proleptic Advisory. Headquartered in South Florida, working with clients worldwide.",
+        "Book a 30-minute scoping call, send an email, or message Proleptic Advisory. Headquartered in South Florida, working in your time zone.",
     },
     title: "Let's talk.",
     body: "Bring one manual process, and we will tell you whether an agent fits. Meetings in person, on Microsoft Teams, or on Google Meet, in your time zone.",
