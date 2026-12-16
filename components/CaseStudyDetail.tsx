@@ -20,8 +20,6 @@ export function CaseStudyDetail({ study }: { study: CaseStudy; index?: number })
         <p className="numeral mt-6 text-[72px] md:text-[96px]">{study.metric}</p>
         <p className="mt-3 max-w-[26ch] text-ink">{study.metricLabel}</p>
         <dl className="text-small mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-          <dt className="font-semibold text-ink">{copy.platformLabel}</dt>
-          <dd>{study.platform}</dd>
           <dt className="font-semibold text-ink">{copy.statusLabel}</dt>
           <dd>{study.status}</dd>
         </dl>

@@ -60,7 +60,7 @@ export function CaseExplorer() {
         <h3 className="text-h3 max-w-[26ch]">{study?.title}</h3>
         {study ? (
           <p className="text-small mt-2">
-            {study.function} · {study.platform}
+            {study.function} · {study.status}
           </p>
         ) : null}
 

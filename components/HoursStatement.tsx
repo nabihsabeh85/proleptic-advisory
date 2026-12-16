@@ -63,7 +63,7 @@ export function HoursStatement({ className = "" }: { className?: string }) {
                 </p>
                 <p className="text-small mt-1.5 md:hidden">{item.before}</p>
                 <p className="text-small mt-1.5">
-                  {study.function} · {study.platform} · {study.status}
+                  {study.function} · {study.status}
                 </p>
               </td>
               <td className="hidden py-5 pr-6 text-slate md:table-cell md:max-w-[26ch]">

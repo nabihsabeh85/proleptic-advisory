@@ -13,7 +13,6 @@ export type Photo = { file: string; alt: string; caption: string; credit: string
 export type CaseStudy = {
   slug: string;
   function: string;
-  platform: string;
   title: string;
   summary: string;
   metric: string;
@@ -199,7 +198,7 @@ export const site = {
           summary:
             "Your people learn to build, run, and govern agents, so the capability stays in-house.",
           points: [
-            "Copilot Studio and Claude training",
+            "Hands-on platform training",
             "An advanced builder course",
             "Coaching and weekly office hours",
             "Executive briefings",
@@ -382,7 +381,6 @@ export const site = {
     outcome: "Outcome",
     readMore: "Read the case study",
     functionLabel: "Function",
-    platformLabel: "Platform",
     statusLabel: "Status",
   },
 
@@ -390,7 +388,6 @@ export const site = {
     {
       slug: "tax-translation",
       function: "Tax",
-      platform: "Microsoft Copilot Studio",
       title: "Multilingual tax filings translated in 15 minutes",
       summary:
         "A regional tax team was spending most of a day on each foreign-language filing. An agent now translates, preserves the layout, and delivers the figures in Excel.",
@@ -418,7 +415,6 @@ export const site = {
     {
       slug: "investor-questionnaires",
       function: "Finance",
-      platform: "Microsoft Copilot Studio",
       title: "Investor due diligence questionnaires drafted in minutes",
       summary:
         "A finance team answered the same questions from scattered sources, with wording that drifted from one questionnaire to the next. An agent now drafts every answer from an approved source, with a citation.",
@@ -446,10 +442,9 @@ export const site = {
     {
       slug: "nda-review",
       function: "Legal",
-      platform: "Claude",
       title: "NDA first pass in four minutes, with a tracked-changes redline",
       summary:
-        "A legal team reviewed hundreds of NDAs a month by hand, with playbook positions living in people's heads. A Claude-based reviewer now scores every clause and returns a redline counsel can accept or reject.",
+        "A legal team reviewed hundreds of NDAs a month by hand, with playbook positions living in people's heads. An AI reviewer now scores every clause and returns a redline counsel can accept or reject.",
       metric: "4 min",
       metricLabel: "per first pass, in pilot",
       status: "Pilot, scoring under way",
@@ -474,7 +469,6 @@ export const site = {
     {
       slug: "hr-policy-agent",
       function: "Human Resources",
-      platform: "Microsoft Copilot Studio and ServiceNow",
       title: "One HR agent, the right policy for every country",
       summary:
         "Employees were opening HR cases for questions that policy already answered, and a prior attempt had stalled for four months. We took it over and reached pilot in one month.",
@@ -547,7 +541,7 @@ export const site = {
     metadata: {
       title: "AI Solutions | Proleptic Advisory",
       description:
-        "Custom AI agents for document processing, questionnaires, contract review, employee support, and reporting. Built on Microsoft Copilot Studio or Claude, and measured against a baseline.",
+        "Custom AI agents for document processing, questionnaires, contract review, employee support, and reporting. Built on the platforms you already own, and measured against a baseline.",
     },
     hero: {
       eyebrow: "AI SOLUTIONS",
@@ -631,7 +625,7 @@ export const site = {
     metadata: {
       title: "AI Training & Enablement | Proleptic Advisory",
       description:
-        "Copilot Studio and Claude training, an advanced builder course, coaching, and executive briefings so your people can build and run AI agents without outside help.",
+        "Hands-on platform training, an advanced builder course, coaching, and executive briefings so your people can build and run AI agents without outside help.",
     },
     hero: {
       eyebrow: "TRAINING & ENABLEMENT",
@@ -654,7 +648,7 @@ export const site = {
       items: [
         {
           title: "Platform training",
-          body: "Multi-session training on Microsoft Copilot Studio and Claude, run live or through the learning platform you already use.",
+          body: "Multi-session, hands-on training on the AI platforms your team already has, run live or through your own learning system.",
         },
         {
           title: "Builder course",
@@ -894,12 +888,100 @@ export const site = {
         "Proleptic Advisory is an AI consultancy that builds, trains, and supports AI agents for organizations worldwide, with a measured result at the end of every engagement.",
     },
     intro: {
-      eyebrow: "ABOUT THE FIRM",
       title: "An AI consultancy that measures what it builds.",
-      body: "Proleptic Advisory was founded on a simple observation: organizations were paying for AI and could not say what it had saved them. Our team had built an enterprise agent program from zero, with a lifecycle, certification, and a value tracker for every agent, and we saw that the same discipline could serve organizations of every size, without the timeline or the cost of a large consulting firm.",
+      body: "Every agent we build has to show up in a number your own team can check.",
+    },
+    letter: {
+      label: "A note from the firm",
+      salutation: "To the person deciding whether to bring us in,",
+      paragraphs: [
+        "Most organizations are now paying for AI. Few can say what it saved them last month. One 2025 MIT study found that about 5% of enterprise AI pilots led to rapid revenue growth.",
+        "We started on the inside of that problem. Before this firm existed, our team built an agent program for a large enterprise. Nothing was in place when we began, and business requests had been waiting for months.",
+        "Three habits made those agents last. Record how long the task takes before building anything. Give one person in the business ownership of the result. Send leadership a number every month.",
+        "Proleptic Advisory brings those habits to companies that do not have an AI department. We build on the platforms you already pay for, and a first agent takes four to six weeks. Your people learn to run it while we build.",
+        "If that is the help you are looking for, bring one manual process to a 30-minute call. We will tell you whether an agent fits, and we will say so if it does not.",
+      ],
+      signature: "Proleptic Advisory",
+      place: "South Florida",
+      postscriptLabel: "P.S.",
+      postscript:
+        "The name comes from the Greek prolepsis, acting on the future before it arrives. Our job is to help leaders act on AI before their competitors do.",
+      source: "Source: MIT NANDA, The GenAI Divide: State of AI in Business 2025.",
+    },
+    facts: {
+      title: "The firm at a glance",
+      items: [
+        { label: "Based in", value: "South Florida" },
+        { label: "Builds on", value: "The platforms you already own" },
+        { label: "A typical build", value: "Four to six weeks" },
+        { label: "Reports", value: "Hours saved per agent, every month" },
+        { label: "Meets", value: "In person, on Microsoft Teams, or on Google Meet" },
+      ],
+    },
+    beliefs: {
+      title: "What we believe.",
+      items: [
+        {
+          title: "A number, or it did not happen.",
+          body: "We record how long the task takes today before we build. The result is then a measurement your own team can check.",
+        },
+        {
+          title: "Start with what you own.",
+          body: "We start with your workflow and the platforms you already pay for, and we say which one fits before you commit.",
+        },
+        {
+          title: "People decide.",
+          body: "An agent drafts and flags. Your own experts make the call.",
+        },
+        {
+          title: "You should not need us forever.",
+          body: "Your team owns everything we build, and we train a named owner to run it.",
+        },
+      ] as Feature[],
+    },
+    refusals: {
+      title: "What we will not do.",
+      items: [
+        {
+          title: "Build before there is a baseline.",
+          body: "If nobody can say how long the task takes today, we measure that first.",
+        },
+        {
+          title: "Let an agent answer without a source.",
+          body: "When there is no approved source, the agent leaves the answer blank and sends the question to a named person.",
+        },
+        {
+          title: "Call a pilot a result.",
+          body: "Pilot and target figures are labeled as such, on this site and in your monthly report.",
+        },
+        {
+          title: "Sell you a tool you do not need.",
+          body: "We start from the workflow. If an agent does not fit, we say so on the first call.",
+        },
+      ] as Feature[],
+    },
+    fit: {
+      title: "Is this for you?",
+      yes: {
+        title: "A good fit",
+        items: [
+          "You pay for AI tools and cannot name the hours they saved.",
+          "One manual process costs your skilled people hours every week.",
+          "Someone in the business will own the result.",
+        ],
+      },
+      no: {
+        title: "Not yet",
+        items: [
+          "You want a presentation about AI rather than a working agent.",
+          "You do not have a specific process in mind yet.",
+          "Nobody on your side can own the agent after handover.",
+        ],
+        link: { label: "Start with the 3-minute scorecard", href: "/scorecard" },
+      },
     },
     whatWeDo: {
-      title: "What we do",
+      title: "What we do.",
       items: [
         {
           title: "AI Solutions",
@@ -915,25 +997,13 @@ export const site = {
         },
       ] as Feature[],
     },
-    howWeWork: {
-      title: "How we work",
-      points: [
-        "We start with your workflow, not with a tool.",
-        "We record the baseline before we build, and we report hours saved from day 30.",
-        "Agents draft, flag, and route. Your experts decide.",
-        "Your team owns what we build: the agent, the documentation, and the environment. No lock-in.",
-        "We build on Microsoft Copilot Studio and Claude, and we say which fits before you commit.",
-      ],
-    },
     whereWeWork: {
-      title: "Where we work",
+      title: "Where we work.",
       body: "Proleptic Advisory is headquartered in South Florida and takes on engagements anywhere. Meetings run in person, on Microsoft Teams, or on Google Meet, in your time zone.",
     },
-    theName: {
-      title: "The name",
-      body: "Proleptic comes from the Greek prolepsis: acting on the future before it arrives. That is the job: help leaders act on AI before their competitors do.",
-    },
     cta: {
+      title: "Bring one manual process to a 30-minute call.",
+      body: "We'll tell you whether an agent fits and what to measure.",
       book: "Book a scoping call",
       scorecard: { label: "Take the scorecard", href: "/scorecard" },
     },

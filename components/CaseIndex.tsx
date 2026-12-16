@@ -8,7 +8,7 @@ type CaseIndexProps = {
 };
 
 /**
- * A contents list of case studies: title, function and platform, the figure
+ * A contents list of case studies: title, function and status, the figure
  * set right like a page number.
  */
 export function CaseIndex({ slugs, tone = "light", className = "" }: CaseIndexProps) {
@@ -42,7 +42,7 @@ export function CaseIndex({ slugs, tone = "light", className = "" }: CaseIndexPr
                 {study.title}
               </span>
               <span className={`text-small mt-1.5 block ${muted}`}>
-                {study.function} · {study.platform}
+                {study.function} · {study.status}
               </span>
             </span>
             <span className="md:text-right">
