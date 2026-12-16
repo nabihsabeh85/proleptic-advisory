@@ -183,7 +183,7 @@ export const site = {
           id: "solutions",
           label: "AI Solutions",
           summary:
-            "Agents that finish real back-office tasks end to end, built and tested in four to six weeks.",
+            "Agents that finish back-office tasks end to end, built and tested in four to six weeks.",
           points: [
             "Document translation and extraction",
             "Investor, vendor, and security questionnaires",
@@ -209,12 +209,12 @@ export const site = {
           id: "support",
           label: "Support",
           summary:
-            "Every agent in production is monitored, checked, and reported on each month.",
+            "We monitor every agent in production, check its accuracy, and report its value each month.",
           points: [
             "Monitoring and maintenance",
             "Monthly accuracy checks",
             "A one-page value report",
-            "Ongoing improvements",
+            "Improvements ranked by hours saved",
           ],
           link: { label: "Explore Support", href: "/support" },
         },
@@ -286,7 +286,7 @@ export const site = {
         hours: "Hours back per year",
         value: "Value per year",
       },
-      note: "An estimate, not a quote. Assumes 46 working weeks. In our case studies, first-pass time fell from hours to minutes; 50% is a deliberately conservative default.",
+      note: "This is an estimate. It assumes 46 working weeks. In our case studies, first-pass time fell from hours to minutes, so the 50% default is conservative.",
       cta: { label: "Bring this number to a scoping call", href: "/contact" },
     },
     howWeWork: {
@@ -369,7 +369,7 @@ export const site = {
     },
     finalCta: {
       title: "Bring one manual process to a 30-minute call.",
-      body: "We'll tell you whether an agent fits and what to measure.",
+      body: "We will tell you whether an agent fits and what to measure.",
       primary: { label: "Book a scoping call", href: "/contact" },
     },
   },
@@ -428,13 +428,13 @@ export const site = {
       ],
       built: [
         "Every question is answered from an approved source and carries a citation.",
-        "A no-inference rule: if there is no source, there is no answer, and the blank is routed to a named owner.",
+        "A no-inference rule. When there is no approved source, the agent leaves the answer blank and routes it to a named owner.",
         "Handles Word and Excel questionnaires of fifty questions or more.",
       ],
       approach: [
         "Finance curates the approved answer library the agent draws on.",
         "Every draft ships with a review brief for the finance reviewer.",
-        "The finance team runs the agent without the AI team in the loop.",
+        "The finance team runs the agent on its own.",
       ],
       outcome:
         "About 90% of answers right on the first pass, and roughly 200 to 400 analyst hours a year returned to the finance team.",
@@ -522,7 +522,7 @@ export const site = {
         },
         {
           title: "People decide",
-          body: "Agents draft, flag, and route. Your counsel, HR partners, and analysts make the call.",
+          body: "An agent drafts and flags. Your counsel, HR partners, and analysts make the call.",
         },
         {
           title: "Report the value",
@@ -546,15 +546,15 @@ export const site = {
     hero: {
       eyebrow: "AI SOLUTIONS",
       title: "AI agents built for your workflows, on the platforms you already own.",
-      body: "AI agents that finish real tasks end to end, tested on your documents and measured against a baseline.",
+      body: "Each agent finishes a task end to end. We test it on your documents and measure it against a baseline.",
       cta: { label: "Book a scoping call", href: "/contact" },
     },
     outcomes: {
       title: "What you get",
       items: [
-        "A working agent in four to six weeks, not a slide deck about one.",
-        "A measured result: hours saved per agent, against a baseline your team recorded.",
-        "Agents that only answer from approved sources, with citations, and route the rest to a person.",
+        "A working agent in four to six weeks.",
+        "Hours saved per agent, measured against a baseline your team recorded.",
+        "Agents that answer only from approved sources, cite them, and route everything else to a person.",
       ],
     },
     photo: photos.solutions,
@@ -580,7 +580,7 @@ export const site = {
         },
         {
           title: "Agent program and governance",
-          body: "A lifecycle, environments, certification, and a value tracker so your organization can run many agents, not just one.",
+          body: "A release process, test environments, certification, and a value tracker, so your organization can run many agents.",
         },
         {
           title: "Reporting and operations",
@@ -597,7 +597,7 @@ export const site = {
         },
         {
           title: "Build and test",
-          body: "Four to six weeks on your platform, tested against real documents, with a weekly working group for feedback.",
+          body: "Four to six weeks on your platform. We test against your real documents and meet a working group each week for feedback.",
         },
         {
           title: "Certify and release",
@@ -638,7 +638,7 @@ export const site = {
       items: [
         "Internal builders who can take an agent from requirements to a tested release.",
         "Business users who know what the agent will and will not do, and what to check.",
-        "Leaders with a shared language for AI maturity, governance, and value.",
+        "Leaders who can say where the company stands on AI, what to govern, and how value is measured.",
       ],
     },
     photo: photos.training,
@@ -656,7 +656,7 @@ export const site = {
         },
         {
           title: "Builder coaching",
-          body: "Named builders coached one to one until each can lead agents independently.",
+          body: "Named builders coached one to one until each can lead an agent on their own.",
         },
         {
           title: "Office hours",
@@ -693,7 +693,7 @@ export const site = {
     hero: {
       eyebrow: "SUPPORT & MANAGED AI",
       title: "Agents in production, looked after every month.",
-      body: "Sources change and accuracy drifts. We keep every agent working, measured, and reported each month.",
+      body: "Sources change and accuracy drifts. We keep every agent working and measured, and we report on it each month.",
       cta: { label: "Talk to us about support", href: "/contact" },
     },
     outcomes: {
@@ -849,7 +849,8 @@ export const site = {
         max: 10,
         name: "Automated processes",
         headline: "You are at Level 4: Automated processes.",
-        description: "You are ahead of most organizations.",
+        description:
+          "AI runs whole workflows for you, with people approving the key steps.",
         steps: [
           "Review agent permissions and audit trails every quarter.",
           "Share results with your board.",
@@ -1003,7 +1004,7 @@ export const site = {
     },
     cta: {
       title: "Bring one manual process to a 30-minute call.",
-      body: "We'll tell you whether an agent fits and what to measure.",
+      body: "We will tell you whether an agent fits and what to measure.",
       book: "Book a scoping call",
       scorecard: { label: "Take the scorecard", href: "/scorecard" },
     },
